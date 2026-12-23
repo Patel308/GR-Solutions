@@ -15,6 +15,7 @@ import ProcessSteps from '@/components/page/ProcessSteps';
 import { lowerServiceTitle } from '@/components/ui/text';
 import { getServiceBySlug, services } from '@/data/services';
 import {
+  cities,
   getLocalPagesByCity,
   getLocalPagesByService,
   getLocalServicePageBySlug,
@@ -22,6 +23,7 @@ import {
   getServiceIntentTopics,
   getServiceLocalProfile,
 } from '@/data/localServicePages';
+import { isMergedServicePage } from '@/data/mergedServicePages';
 import {
   brandServicePages,
   getBrandServicePageBySlug,
@@ -343,13 +345,26 @@ export default async function ServiceDetailPage({ params }) {
           <SectionHead
             eyebrow="AVAILABLE IN"
             title={`${service.title} Service Areas`}
-            lead={`Explore city-specific guidance for ${serviceName} across Delhi NCR.`}
+            lead={cityPages.length
+              ? `Explore city-specific guidance for ${serviceName} across Delhi NCR.`
+              : `How a ${serviceName} visit works in each city we cover.`}
           />
+          {/* A city whose own page was merged (data/mergedServicePages.js) links to its city hub. */}
           <LinkTiles
             icon="fa-solid fa-location-dot"
             className="mx-auto max-w-5xl sm:grid-cols-2 xl:grid-cols-4"
-            links={cityPages.map((page) => ({ href: `/services/${page.slug}`, label: page.keyword }))}
+            links={[
+              ...cityPages.map((page) => ({ href: `/services/${page.slug}`, label: page.keyword })),
+              ...cities
+                .filter((city) => isMergedServicePage(`${service.slug}-${city.slug}`))
+                .map((city) => ({ href: `/services/tv-repair-${city.slug}`, label: `TV Repair in ${city.name}` })),
+            ]}
           />
+          {service.cityCoverage ? (
+            <div className="mx-auto max-w-5xl">
+              <ContentTable table={service.cityCoverage} />
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -385,7 +400,7 @@ export default async function ServiceDetailPage({ params }) {
         </div>
       </section>
 
-      <ServiceFaultsSection serviceSlug={service.slug} serviceTitle={service.title} cityPages={cityPages} />
+      <ServiceFaultsSection serviceSlug={service.slug} serviceTitle={service.title} cityPages={cityPages} symptomTable={service.symptomTable} />
 
       <RepairPageLinks path={`/services/${service.slug}`} />
       <RelatedGuides path={`/services/${service.slug}`} />
@@ -997,7 +1012,7 @@ function BrandServicePage({ page }) {
 // The full service-level explanations. These used to be repeated verbatim on
 // all four city pages; they now live once, here on the parent service page, and
 // each city page carries the keyword label with a short summary.
-function ServiceFaultsSection({ serviceSlug, serviceTitle, cityPages }) {
+function ServiceFaultsSection({ serviceSlug, serviceTitle, cityPages, symptomTable }) {
   const topics = getServiceIntentTopics(serviceSlug);
   const profile = getServiceLocalProfile(serviceSlug);
   if (!topics.length || !profile) return null;
@@ -1043,6 +1058,12 @@ function ServiceFaultsSection({ serviceSlug, serviceTitle, cityPages }) {
             </div>
           </article>
         </div>
+        {symptomTable ? (
+          <div className="mt-8">
+            <p className="eyebrow">{symptomTable.caption}</p>
+            <ContentTable table={symptomTable} />
+          </div>
+        ) : null}
         {cityPages?.length ? (
           <div className="mt-8 flex flex-wrap gap-2.5">
             {cityPages.map((item) => (

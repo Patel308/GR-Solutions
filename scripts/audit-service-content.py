@@ -19,7 +19,7 @@ TARGETS = [
     "toshiba-tv-repair-delhi", "toshiba-tv-repair-noida",
     "toshiba-tv-repair-greater-noida", "toshiba-tv-repair-ghaziabad",
     "lg-tv-repair-noida", "lg-tv-repair-greater-noida",
-    "vu-tv-repair-greater-noida", "plasma-tv-repair-ghaziabad",
+    "vu-tv-repair-greater-noida",
     "oled-qled-tv-repair-noida",
 ]
 PUBLIC_ORIGIN = "https://grsolution.co.in"

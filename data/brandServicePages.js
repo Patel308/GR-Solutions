@@ -3,6 +3,11 @@ import { buildTitle, clampDescription } from './seo';
 import { contactChannels } from './siteConfig';
 import { getBrandWarrantyNote } from './brandWarranty';
 import { getServicePageRevision } from './servicePageRevisions';
+import { isMergedServicePage, servicePath } from './mergedServicePages';
+import { repairPriceBands } from './pricing';
+
+// Delhi NCR market band for a fault: size 0 = 32–43 inch, 1 = 44–55 inch, 2 = 56 inch and above.
+const marketBand = (fault, size) => repairPriceBands.find((row) => row.fault === fault).bands[size].replace(' - ', '–');
 
 const siteContactAddress = 'C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096';
 
@@ -305,7 +310,8 @@ function makeFaqs(brand, city) {
     },
     {
       question: `How much does ${brand.displayName} TV repair cost in ${city.name}?`,
-      answer: 'Final repair cost depends on the model, screen size, fault type and parts availability. GR Solution provides inspection-based guidance before repair instead of fixed pricing.',
+      answer: priorityBrandTopicDetails[makeBrandCitySlug(brand, city)]?.costAnswer
+        || 'Final repair cost depends on the model, screen size, fault type and parts availability. GR Solution provides inspection-based guidance before repair instead of fixed pricing.',
     },
     {
       question: `Should I repair or replace my ${brand.displayName} TV?`,
@@ -348,25 +354,25 @@ function makeWhyChoose(brand, city) {
 function makeSearchIntentGuidance(brand, city) {
   const guidance = {
     'sony-noida':
-      'This canonical page also answers Sony LED TV repair in Noida searches. GR Solution provides independent repair support and does not present itself as an official Sony service center.',
+      'For Sony LED TV repair in Noida, we start with what the TV is doing: picture, sound, power or software. GR Solution is an independent repair service, not an official Sony service center.',
     'sony-delhi':
       'Customers searching for Sony LED TV repair in Delhi or a Sony TV repair centre in South, West or East Delhi can request independent doorstep diagnosis here. GR Solution does not claim official Sony authorization.',
     'sony-ghaziabad':
-      'This page covers Sony LED TV repair in Ghaziabad and general Sony TV repair Ghaziabad requests across Indirapuram, Vaishali, Vasundhara and nearby localities.',
+      'We handle Sony LED TV repair in Ghaziabad at your home, across Indirapuram, Vaishali, Vasundhara and nearby localities.',
     'sony-greater-noida':
-      'Customers searching for a Sony TV service center in Greater Noida can request independent Sony TV diagnosis through this canonical page. GR Solution does not claim official Sony authorization.',
+      'If you are looking for a Sony TV service center in Greater Noida for a set that is out of warranty, we offer independent diagnosis at your home. GR Solution is not authorised by Sony.',
     'samsung-delhi':
-      'This page serves Samsung LED TV service center Delhi and South Delhi search intent with clear independent-repair wording. GR Solution does not claim to be an official or authorized Samsung service center.',
+      'If you are looking for a Samsung LED TV service center in Delhi or South Delhi, please note that GR Solution is an independent repairer. We are not an official or authorized Samsung service center.',
     'samsung-noida':
       'This page covers Samsung LED TV repair in Noida alongside common Samsung Smart TV, QLED, power, display and backlight issues.',
     'samsung-ghaziabad':
       'Customers searching for a Samsung LED TV service center in Ghaziabad can request independent Samsung TV repair support through this page. GR Solution does not claim official Samsung authorization.',
     'lg-delhi':
-      'This page covers LG TV repair Delhi and LG LED TV service center in Delhi search intent through independent doorstep repair support. GR Solution does not claim official LG authorization.',
+      'If you are looking for an LG LED TV service center in Delhi, GR Solution offers independent LG TV repair at your doorstep. We are not authorised by LG.',
     'mi-delhi':
-      'This page covers Xiaomi TV repair Delhi and Mi LED TV service center in Delhi search intent using independent-repair wording, including Android TV, PatchWall, Wi-Fi, display and board symptoms.',
+      'We handle Xiaomi TV repair in Delhi as an independent service, not as a Mi LED TV service center. That covers Android TV, PatchWall, Wi-Fi, display and board problems.',
     'mi-noida':
-      'This page is the canonical destination for Xiaomi TV repair Noida and Mi TV repair Noida, including Android TV, PatchWall, remote, Wi-Fi and display-related diagnosis.',
+      'We handle Xiaomi and Mi TV repair in Noida, including Android TV, PatchWall, remote, Wi-Fi and display problems.',
     'vu-noida':
       'Customers searching for a Vu TV service center in Noida can request independent Vu TV repair support here. GR Solution does not claim to be an official or authorized Vu service center.',
   };
@@ -421,6 +427,8 @@ const brandDiagnosticLabels = {
 // Preserve the original topics and page identity; do not generate competing routes.
 const priorityBrandTopicDetails = {
   "sony-tv-repair-noida": {
+    "reviewedAt": "2026-12-24",
+    "costAnswer": `In the Delhi NCR market, backlight strips on a 32–43 inch Sony cost about ₹${marketBand('Backlight / LED strip replacement', 0)} and on a 44–55 inch set about ₹${marketBand('Backlight / LED strip replacement', 1)}, parts and labour included. A power board is about ₹${marketBand('Power supply board repair or replacement', 0)} on the smaller sizes. We confirm your price after a free diagnosis.`,
     "extensions": [
       "For Sony Bravia TV repair in Noida, share the full model code, screen size and whether the fault appears on built-in menus as well as HDMI sources. A dark LED screen, an OLED display fault and a damaged panel need different tests. Repair or replacement is recommended only after the affected circuit and compatible parts are identified.",
       "For Sony Android TV repair in Noida, note whether the set is stuck on the Sony logo, repeatedly restarts or only fails inside one app. Software, an external device, power instability and mainboard faults can look similar. A boot loop alone is not a reason to order a motherboard; diagnosis should establish the cause first."
@@ -430,6 +438,16 @@ const priorityBrandTopicDetails = {
         "keyword": "Sony OLED TV Repair Noida",
         "title": "Sony OLED TV repair in Noida",
         "text": "Sony OLED televisions use self-emitting pixels and do not have separate LED backlight strips. A black screen, image retention or a display line needs model-specific checks to distinguish settings, image processing, power and panel condition. Board-related faults may be repairable, while physical panel damage or persistent burn-in needs a realistic feasibility and replacement-cost assessment. Before booking, send the model label and a photo of the symptom. Ask for the proposed work, parts availability and applicable warranty terms before approving an estimate."
+      },
+      {
+        "keyword": "Sony TV Repair Cost Noida",
+        "title": "Sony TV repair cost in Noida by size",
+        "text": `Delhi NCR market ranges, parts and labour. For 32–43 inch: backlight ₹${marketBand('Backlight / LED strip replacement', 0)}, power board ₹${marketBand('Power supply board repair or replacement', 0)}, mainboard ₹${marketBand('Mainboard / motherboard repair', 0)}. For 44–55 inch: backlight ₹${marketBand('Backlight / LED strip replacement', 1)}, power board ₹${marketBand('Power supply board repair or replacement', 1)}, mainboard ₹${marketBand('Mainboard / motherboard repair', 1)}. For 56 inch and above: backlight ₹${marketBand('Backlight / LED strip replacement', 2)}, mainboard ₹${marketBand('Mainboard / motherboard repair', 2)}. Diagnosis is free and you get a written price before any paid work.`
+      },
+      {
+        "keyword": "Sony TV Home Visit Noida",
+        "title": "Sony TV home visits, sector by sector",
+        "text": "Sectors 15, 16 and 18 are next to the Delhi border and are among our shortest trips. Sectors 62 and 63 are a moderate drive. Sectors 75, 76 and 104, the Expressway belt from 128 to 137 and Noida Extension take longer, so book those ahead. Share the tower, flat number and gate-pass rule, and tell us if the Sony is wall-mounted. If the TV died when your society switched to the generator, mention it, because that points to the power board."
       },
       {
         "keyword": "Sony LED TV Repair Noida",
@@ -504,16 +522,17 @@ function makeSupportingTopics(brand, city) {
 }
 
 export const brandServicePages = brands.flatMap((brand) =>
-  cities.map((city) => {
+  cities.filter((city) => !isMergedServicePage(makeBrandCitySlug(brand, city))).map((city) => {
     const slug = makeBrandCitySlug(brand, city);
     const title = `${brand.displayName} TV Repair in ${city.name}`;
     const h1 = `${brand.displayName} TV Repair in ${city.name}`;
     const keyword = `${brand.displayName} TV repair in ${city.name}`;
-    const otherCities = cities.filter((item) => item.slug !== city.slug);
+    const otherCities = cities.filter((item) => item.slug !== city.slug && !isMergedServicePage(makeBrandCitySlug(brand, item)));
     const otherBrands = brands.filter((item) => item.slug !== brand.slug);
 
     return {
       slug,
+      reviewedAt: priorityBrandTopicDetails[slug]?.reviewedAt,
       brandSlug: brand.slug,
       brand: brand.displayName,
       citySlug: city.slug,
@@ -557,7 +576,7 @@ export const brandServicePages = brands.flatMap((brand) =>
       })),
       relatedCityServiceLinks: otherBrands.slice(0, 6).map((item) => ({
         label: `${item.displayName} TV Repair in ${city.name}`,
-        href: `/services/${makeBrandCitySlug(item, city)}`,
+        href: servicePath(makeBrandCitySlug(item, city)),
       })),
       priorityInternalLinks: [
         { label: `TV Repair in ${city.name}`, href: `/services/tv-repair-${city.slug}` },

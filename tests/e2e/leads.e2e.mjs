@@ -334,7 +334,7 @@ test('seo2 pages: organic, AI and direct visitors see the second SEO line; ad vi
     ['/services/tv-repair-delhi', 'https://www.google.com/', ORGANIC],
     ['/services/tv-repair-greater-noida', 'https://chatgpt.com/', ORGANIC],
     ['/services/oled-qled-tv-repair', 'https://www.perplexity.ai/', ORGANIC],
-    ['/services/plasma-tv-repair-delhi', 'https://www.bing.com/', ORGANIC],
+    ['/services/plasma-tv-repair', 'https://www.bing.com/', ORGANIC],
     ['/services/samsung-tv-repair-delhi', 'https://www.google.com/', SEO2],
     ['/services/samsung-tv-repair-delhi', 'https://chatgpt.com/', SEO2],
     ['/services/samsung-tv-repair-delhi?utm_source=chatgpt.com', undefined, SEO2],

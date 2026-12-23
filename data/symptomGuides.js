@@ -1,4 +1,4 @@
-import { repairPriceBands, panelPriceBands } from './pricing';
+import { backlightPriceBySize, repairPriceBands, panelPriceBands } from './pricing';
 
 // Symptom-first guides. These answer the question people actually type -- or
 // ask an AI assistant -- when a TV fails ("sound but no picture", "keeps
@@ -12,6 +12,11 @@ const POWER = 'Power supply board repair or replacement';
 const MAINBOARD = 'Mainboard / motherboard repair';
 const TCON = 'T-Con board repair or replacement';
 const SOFTWARE = 'Software / firmware reset on smart TVs';
+
+// Bands as running text (“3,000–8,000”), by size group.
+const bandsOf = (fault) => repairPriceBands.find((row) => row.fault === fault).bands.map((band) => band.replace(' - ', '–'));
+const BACKLIGHT_BANDS = bandsOf(BACKLIGHT);
+const TCON_BANDS = bandsOf(TCON);
 
 export const symptomGuideArticles = [
   // -------------------------------------------------------------------------
@@ -206,14 +211,15 @@ export const symptomGuideArticles = [
   {
     slug: 'tv-screen-lines-vertical-horizontal',
     publishedAt: '2026-09-25',
-    updatedAt: '2026-09-25',
+    updatedAt: '2026-12-24',
     title: 'Lines on TV Screen',
     metaTitle: 'Vertical or Horizontal Lines on TV Screen: Fixable?',
     metaDescription:
       'What vertical and horizontal lines on a TV screen mean, how to tell a board fault from panel damage, and when the repair is worth it.',
     h1: 'Vertical or Horizontal Lines on a TV Screen: What They Mean',
     category: 'Symptom Guide',
-    image: '/images/service_panel.webp',
+    image: '/images/workshop-repair-bench.webp',
+    imageAlt: 'GR Solution workshop repair bench with TV panels and diagnostic equipment',
     primaryKeyword: 'lines on tv screen',
     directAnswer:
       'Lines on a TV screen come from either a board fault or panel damage. Open the TV’s own menu: if the lines also appear over the menu, the fault is inside the TV. Lines that changed or flickered, or half the screen affected, usually point to the T-Con board or a loose panel ribbon — often repairable. Lines that appeared after a knock usually mean panel damage.',
@@ -243,16 +249,34 @@ export const symptomGuideArticles = [
       {
         heading: 'Board fault or panel damage?',
         list: [
-          'Board faults tend to be dynamic: lines flicker, move, change after the TV warms up, or disappear when the frame is pressed gently near the bottom edge.',
+          'Board faults tend to be dynamic: lines flicker, move, change after the TV warms up, or come and go from one day to the next. Do not press the screen or frame to test this; pressure can crack the panel.',
           'Panel damage tends to be static: a fixed line that never changes, often traceable to a knock, a fall or pressure on the screen.',
           'A line that appeared after the set was moved or remounted suggests a loosened ribbon cable, which is often repairable.',
           'Colour bleeding outward from one point, like ink, is internal panel damage.',
         ],
       },
       {
+        heading: 'T-Con, COF or panel: which part is it?',
+        body:
+          'Three parts sit between the mainboard and the picture. Knowing which one has failed tells you whether a line is a small repair or a new panel. A technician confirms it with the back cover off, by checking the T-Con voltages and the ribbon connections before blaming the glass.',
+        table: {
+          caption: 'The three parts behind most screen lines',
+          columns: ['Part', 'What it does', 'Typical sign', 'What can be done'],
+          rows: [
+            ['T-Con board', 'Sends timing signals to the panel', 'Half screen, double image, many lines at once', 'Repair or replace the board'],
+            ['Ribbon cable', 'Joins the T-Con to the panel', 'Lines began after the TV was moved', 'Clean and reseat, or replace the cable'],
+            ['COF (small driver strip on the panel edge)', 'Drives a group of rows or columns', 'One fixed line, or a block of lines', 'Panel bonding, or a new panel if bonding does not suit it'],
+            ['Glass panel', 'Forms the picture', 'Crack, ink-like bleed, line after a knock', 'New panel or new TV'],
+          ],
+        },
+        links: [{ label: 'More on LED TV panel repair and when bonding is possible', href: '/blog/led-tv-panel-repair-delhi' }],
+      },
+      {
         heading: 'What does the repair cost?',
         body: 'Delhi NCR market ranges for T-Con repair and, where the panel itself is damaged, panel replacement:',
         priceTable: { rows: [...rows(TCON), panelPriceBands[0]], caption: 'Cost of fixing lines on a TV screen' },
+        closing: 'If the quote is for a new panel, look at the part price for your exact size before you agree. We list it from 32 to 75 inches in the screen replacement guide.',
+        links: [{ label: 'Panel price by TV size, 32 to 75 inch', href: '/blog/tv-screen-replacement-cost-delhi-ncr' }],
       },
       {
         heading: 'When is it worth repairing?',
@@ -282,6 +306,16 @@ export const symptomGuideArticles = [
           'Not necessarily. Direction depends on how the panel is driven. What matters more is whether the lines change over time, which points to a board, or stay fixed, which points to the panel.',
       },
       {
+        question: 'Can a single vertical line on an LED TV be repaired?',
+        answer:
+          'Yes, we can fix every TV with this fault. One fixed line usually comes from the driver strip (COF) on the panel edge or from the panel itself. GR Solution does panel bonding where the strip has failed, and fits a new panel where the glass is damaged. We check the TV first and give you the price before any work.',
+      },
+      {
+        question: 'How much does it cost to fix lines on a TV screen?',
+        answer:
+          `In the Delhi NCR market, a T-Con repair is about ₹${TCON_BANDS[0]} on 32–43 inch TVs and ₹${TCON_BANDS[1]} on 44–55 inch TVs, parts and labour included. If the panel is damaged, an LED panel for a 44–55 inch set is about ₹${panelPriceBands[0].bands[1].replace(' - ', '–')}.`,
+      },
+      {
         question: 'Will lines on my TV get worse?',
         answer:
           'Board-related lines often spread or multiply as the component degrades. Getting it diagnosed early can keep it a board repair rather than a larger job.',
@@ -293,7 +327,7 @@ export const symptomGuideArticles = [
   {
     slug: 'tv-backlight-failure-symptoms',
     publishedAt: '2026-09-25',
-    updatedAt: '2026-09-25',
+    updatedAt: '2026-12-24',
     title: 'TV Backlight Failure Symptoms',
     // 17 Nov 2026 CTR test: 1,979 impressions, 8 clicks (0.40%), position 6.8 (GSC 90d),
     // mostly "backlight repair cost" searches. The starting price is now in the title.
@@ -304,7 +338,8 @@ export const symptomGuideArticles = [
       'The signs of a failing TV backlight, how to confirm it with a torch, backlight repair costs by screen size in Delhi NCR, and how long repairs last.',
     h1: 'TV Backlight Failure: Symptoms, Test and Repair Cost',
     category: 'Symptom Guide',
-    image: '/images/service_tv.webp',
+    image: '/images/workshop-tv-diagnosis.webp',
+    imageAlt: 'GR Solution technician inspecting a TV at the workshop',
     primaryKeyword: 'tv backlight repair',
     directAnswer:
       'The main signs of TV backlight failure are a black screen with working sound, a picture that dims over months, dark patches or uneven brightness, and a screen that lights briefly then goes dark. Confirm it with a torch held at a sharp angle to the screen. Backlight repair in Delhi NCR typically costs ₹3,000–₹8,000 on 32”–43” sets.',
@@ -335,6 +370,25 @@ export const symptomGuideArticles = [
         heading: 'What does backlight repair cost?',
         body: 'Delhi NCR market ranges, including strips and labour:',
         priceTable: { rows: rows(BACKLIGHT), caption: 'TV backlight repair cost by screen size' },
+      },
+      {
+        heading: 'Backlight price by exact TV size, 32 to 85 inch',
+        body:
+          'Most people search for one size, so here is each size on its own. You see what one Indian parts seller publishes, and what the finished job usually costs in Delhi NCR.',
+        table: backlightPriceBySize,
+        closing:
+          'Two TVs of the same size can still differ. A slim set with strips along one edge needs fewer parts than a set with rows of LEDs behind the whole screen, and a QLED with many zones needs the most. The model number settles it.',
+        links: [{ label: 'All repair prices and sources', href: '/pricing' }],
+      },
+      {
+        heading: 'What a proper backlight repair includes',
+        list: [
+          'The fault is confirmed first: a torch test, then a check of the voltage going to the strips.',
+          'If the driver or power board has failed, the strips may be fine and the repair is smaller.',
+          'If the strips have failed, the panel is lifted out carefully and kept flat and clean.',
+          'The strips are replaced as a set, and the diffuser sheets go back in the same order.',
+          'The TV runs for a while before it is closed, so uneven light or flicker shows up before you pay.',
+        ],
       },
       {
         heading: 'Should all the strips be replaced?',
@@ -368,6 +422,16 @@ export const symptomGuideArticles = [
         question: 'How much does TV backlight repair cost?',
         answer:
           'In the Delhi NCR market, roughly ₹3,000–₹8,000 for 32”–43” sets, ₹5,500–₹12,000 for 44”–55” sets, and ₹8,500–₹18,000 for larger sets.',
+      },
+      {
+        question: 'What is the 32-inch LED TV backlight repair cost?',
+        answer:
+          `One Indian parts seller lists about ₹3,840 for a 32-inch backlight replacement. In Delhi NCR, the finished job on a 32–43 inch TV is usually ₹${BACKLIGHT_BANDS[0]} with parts and labour.`,
+      },
+      {
+        question: 'How much is a 43-inch or 55-inch TV backlight replacement?',
+        answer:
+          `The same parts seller lists about ₹5,160 for 43 inch and ₹6,600 for 55 inch. With labour, Delhi NCR jobs are usually ₹${BACKLIGHT_BANDS[0]} up to 43 inch and ₹${BACKLIGHT_BANDS[1]} from 44 to 55 inch.`,
       },
       {
         question: 'Is TV backlight repair worth it?',

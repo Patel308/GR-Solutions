@@ -29,6 +29,7 @@ export const services = [
   },
   {
     slug: 'oled-qled-tv-repair',
+    reviewedAt: '2026-12-24',
     directAnswer:
       'GR Solution repairs OLED and QLED televisions across Delhi NCR, covering board, power, software and display faults. OLED and QLED panels are inspected carefully before any diagnosis, because panel-level work on premium sets is expensive and is often mistaken for a cheaper board or backlight fault.',
     title: 'OLED/QLED TV Repair',
@@ -52,6 +53,7 @@ export const services = [
       { question: 'Do you handle premium brands like Sony, Samsung and LG?', answer: 'Yes, our OLED/QLED TV repair support covers major premium TV brands and models.' },
       { question: 'Is doorstep diagnosis available?', answer: 'Yes, doorstep diagnosis is available across Delhi, Noida, Greater Noida, Ghaziabad and nearby NCR areas.' },
       { question: 'How do I book OLED/QLED TV repair?', answer: 'Call, WhatsApp or use the enquiry form with the model number and issue details.' },
+      { question: 'Do you repair OLED and QLED TVs in Greater Noida?', answer: 'Yes. Greater Noida is a 35 to 45 km drive from our New Kondli workshop, and moving a premium panel is the riskiest part of a repair, so we repair at your home whenever the fault allows. Send a photo of the fault and the model number before the visit.' },
     ],
     localSeoKeywords: ['OLED TV repair Delhi', 'QLED TV repair Noida', 'premium TV repair NCR'],
   },
@@ -85,6 +87,29 @@ export const services = [
   },
   {
     slug: 'plasma-tv-repair',
+    reviewedAt: '2026-12-24',
+    // The four city pages were merged into this one (data/mergedServicePages.js).
+    cityCoverage: {
+      caption: 'Plasma TV repair visits by city',
+      columns: ['City', 'How the visit works'],
+      rows: [
+        ['Delhi', 'East Delhi is our shortest trip. A plasma is far heavier than an LED TV of the same size, so in a builder floor without a lift we repair it where it stands whenever possible. Some sustain and power boards can still be found in Delhi’s component markets.'],
+        ['Noida', 'Most plasma TVs in Noida are in the older plotted sectors. If yours is in a high-rise, tell us about the service lift before anyone plans to move the set.'],
+        ['Greater Noida', 'This is our longest drive, so we check the parts first. Send the full model number from the back label. If the board for your TV cannot be found, we tell you before anyone travels.'],
+        ['Ghaziabad', 'Kaushambi, Vaishali and Indirapuram are short trips from New Kondli. For a builder floor in Vaishali or Vasundhara, tell us the floor number, because a plasma should not be carried down narrow stairs without a plan.'],
+      ],
+    },
+    symptomTable: {
+      caption: 'Plasma TV problems and what they usually mean',
+      columns: ['What the TV does', 'What we check first', 'Usual path'],
+      rows: [
+        ['Clicks again and again, no picture', 'Protection shutdown caused by a board fault', 'Unplug it; diagnosis before any quote'],
+        ['Switches off after 20 minutes', 'Blocked vents, then sustain and power boards', 'Clear the vents; board repair if parts exist'],
+        ['Faint glow but no picture', 'Sustain and control boards', 'Board-level repair if the part is available'],
+        ['Dark bands across the picture', 'Sustain and buffer boards', 'Board repair at your home'],
+        ['Several problems at the same time', 'Overall condition of the set', 'Replacement is usually the better choice'],
+      ],
+    },
     directAnswer:
       'GR Solution inspects and repairs plasma televisions across Delhi NCR for no-power, heat-related shutdown, sound-without-picture and sustain board faults. Because plasma sets are older, part availability is confirmed before a repair is recommended, so you are not charged for work that cannot be completed.',
     title: 'Plasma TV Repair',
@@ -108,11 +133,37 @@ export const services = [
       { question: 'Can plasma no-picture issues be repaired?', answer: 'Sometimes yes, depending on panel and board condition. Physical panel faults may not be cost-effective.' },
       { question: 'Do you visit homes for plasma TV inspection?', answer: 'Yes, doorstep inspection is available across our Delhi NCR service areas.' },
       { question: 'How do I decide repair or replacement?', answer: 'We compare fault type, age, part availability and estimated cost before advising.' },
+      { question: 'My plasma TV keeps clicking. Should I keep switching it on?', answer: 'No. Repeated clicking means a board has found a fault and is protecting the set. Unplug it and wait for a diagnosis, because repeated power cycling can make the damage worse.' },
+      { question: 'Does a plasma TV have a backlight that can be replaced?', answer: 'No. A plasma panel makes its own light, so there are no backlight strips. A blank plasma screen is checked at the power, sustain and control boards.' },
+      { question: 'Why do you ask for the model number before a plasma visit?', answer: 'Plasma boards are no longer made for many models. The exact model number lets us check whether the board can still be found before anyone travels.' },
     ],
     localSeoKeywords: ['Plasma TV repair Delhi', 'Plasma TV repair Noida', 'old TV repair NCR'],
   },
   {
     slug: 'curved-tv-repair',
+    reviewedAt: '2026-12-24',
+    // The four city pages were merged into this one (data/mergedServicePages.js).
+    cityCoverage: {
+      caption: 'Curved TV repair visits by city',
+      columns: ['City', 'How the visit works'],
+      rows: [
+        ['Delhi', 'We check the wall bracket before the electronics. If the TV was remounted recently, note which bracket was used. Look along the edge from the side: the curve should be smooth, without a flat spot near the bracket.'],
+        ['Noida', 'Curved TVs in Noida societies are usually on the wall. If the set must come down, two people lift it and keep it upright, so tell us about the service lift and the path to the door.'],
+        ['Greater Noida', 'The drive is long and a curved panel does not travel well, so we plan to finish the repair at your home. If the set is on a stand, check that the stand is level and nothing leans on the panel.'],
+        ['Ghaziabad', 'Many curved TVs in Indirapuram and Raj Nagar Extension are now out of warranty. Board and backlight faults are still worth repairing. If the curved panel is broken, a new flat TV is usually the better buy.'],
+      ],
+    },
+    symptomTable: {
+      caption: 'Curved TV problems and what they usually mean',
+      columns: ['What you see', 'What we check first', 'Usual path'],
+      rows: [
+        ['Lines after the TV was remounted', 'Bracket fit and pressure on the panel', 'Correct the mount, then test again'],
+        ['Bright patches near the bracket', 'Mounting stress', 'Correct the mount, then diagnose'],
+        ['Dark screen with sound', 'Backlight and power board', 'Same repair as any LED TV'],
+        ['Restarts during use', 'Power board and mainboard', 'Board repair'],
+        ['Cracked curved panel', 'Whether a panel can be found for the model', 'A flat replacement TV is usually better value'],
+      ],
+    },
     directAnswer:
       'GR Solution repairs curved televisions across Delhi NCR for display distortion, black screen, sound, power and panel-related faults. Curved panels are handled carefully during inspection and mounting checks, because panel stress can worsen an otherwise repairable display fault.',
     title: 'Curved TV Repair',
@@ -136,6 +187,9 @@ export const services = [
       { question: 'Can you diagnose wall-mounting related problems?', answer: 'Yes, we check whether mounting pressure, cabling or stand issues are contributing to the symptom.' },
       { question: 'Is doorstep curved TV repair available?', answer: 'Yes, GR Solution provides doorstep diagnosis across Delhi NCR service areas.' },
       { question: 'How do I book curved TV repair?', answer: 'Call, WhatsApp or submit the contact form with TV brand, size, issue and location.' },
+      { question: 'Can a wall bracket cause lines on a curved TV?', answer: 'Yes. A bracket that presses unevenly on a curved panel can cause lines or bright patches. We check the mounting first, because correcting it sometimes solves the problem.' },
+      { question: 'Can a curved TV be laid flat when it is moved?', answer: 'No. Two people should carry it upright. Laying a curved panel flat can crack it.' },
+      { question: 'Are curved TV panels still available?', answer: 'They are harder to find than flat panels. We confirm whether one exists for your model before quoting any panel work.' },
     ],
     localSeoKeywords: ['Curved TV repair Delhi', 'Curved TV repair Noida', 'curved screen TV repair NCR'],
   },

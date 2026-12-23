@@ -442,5 +442,63 @@
     ],
     "field": ".*",
     "scope": "^/services/samsung-tv-repair-noida$"
+  },
+  {
+    "id": "map-pin-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (traffic-drop recovery, \"do the work of the map and all the website work\"): LocalBusiness geo corrected to the Google Business Profile pin (old point was about 2.8 km away).",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^JSON-LD changed$",
+    "detail": [
+      "^\\s*\\$\\[\\d+\\]\\.geo\\.(latitude: 28\\.6244 -> 28\\.6036276|longitude: 77\\.3185 -> 77\\.3349607)$"
+    ]
+  },
+  {
+    "id": "merge-thin-city-pages-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (traffic-drop recovery, \"do the work of the map and all the website work\"): ten city pages with at most 1 click in 120 days merged into their hub or sibling page with 301 redirects (data/mergedServicePages.json).",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^page missing from head snapshot$",
+    "scope": "^services__(plasma-tv-repair-(delhi|noida|greater-noida|ghaziabad)|curved-tv-repair-(delhi|noida|greater-noida|ghaziabad)|oled-qled-tv-repair-greater-noida|panasonic-tv-repair-greater-noida)$"
+  },
+  {
+    "id": "merge-thin-city-pages-2026-12-24",
+    "decision": "Merged city pages (see above): links that pointed at them now point at the page that replaced them; sitemap, redirects and llms.txt follow.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^(internal links (removed or anchor changed|added)|main copy (removed or edited|added)|sitemap URLs changed|redirects changed|llms\\.txt changed)$",
+    "detail": [
+      "^[-+] /services/((plasma-tv-repair-(delhi|noida|greater-noida|ghaziabad)|curved-tv-repair-(delhi|noida|greater-noida|ghaziabad)|oled-qled-tv-repair-greater-noida|panasonic-tv-repair-greater-noida)|plasma-tv-repair|curved-tv-repair|oled-qled-tv-repair|panasonic-tv-repair-noida)  \\\"((Plasma TV Repair|Curved TV Repair|OLED/QLED TV Repair|Panasonic TV Repair)( in)?( (Delhi|Noida|Greater Noida|Ghaziabad))?|Greater Noida)\\\"(  \\(x\\d+\\))?$",
+      "^[-+] (Plasma TV Repair|Curved TV Repair|OLED/QLED TV Repair|Panasonic TV Repair)( in)?( (Delhi|Noida|Greater Noida|Ghaziabad))?(  \\(x\\d+\\))?$",
+      "^- https://grsolution\\.co\\.in/services/(plasma-tv-repair-(delhi|noida|greater-noida|ghaziabad)|curved-tv-repair-(delhi|noida|greater-noida|ghaziabad)|oled-qled-tv-repair-greater-noida|panasonic-tv-repair-greater-noida)$",
+      "^[-+] \\{.*\\\"source\\\":\\\"/services/(plasma-tv-repair-(delhi|noida|greater-noida|ghaziabad)|curved-tv-repair-(delhi|noida|greater-noida|ghaziabad)|oled-qled-tv-repair-greater-noida|panasonic-tv-repair-greater-noida)\\\".*\\}$",
+      "^[-+] (Brand pages exist for each brand in each of: |All brands are repaired in )Delhi, Noida, Greater Noida, Ghaziabad\\..*$"
+    ]
+  },
+  {
+    "id": "page-refresh-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (traffic-drop recovery, \"do the work of the map and all the website work\"): OLED/QLED Delhi and Ghaziabad and Panasonic Delhi and Noida rewritten; plasma, curved and OLED hubs take over the merged cities; backlight, screen cost, screen lines and panel repair guides plus Sony Noida get prices by TV size. Titles, H1s and URLs unchanged.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^(?!head\\.(title|canonical|robots)$).*$",
+    "scope": "^/(blog|blog/(tv-backlight-failure-symptoms|tv-screen-lines-vertical-horizontal|tv-screen-replacement-cost-delhi-ncr|led-tv-panel-repair-delhi)|services/(oled-qled-tv-repair-(delhi|ghaziabad)|panasonic-tv-repair-(delhi|noida)|plasma-tv-repair|curved-tv-repair|oled-qled-tv-repair|sony-tv-repair-noida))$"
+  },
+  {
+    "id": "plain-brand-wording-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (traffic-drop recovery, \"do the work of the map and all the website work\"): \"this canonical page ... search intent\" sentences on brand city pages reworded for customers.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^main copy (removed or edited|added)$",
+    "scope": "^/services/(sony-tv-repair-(ghaziabad|greater-noida)|(samsung|lg|mi)-tv-repair-delhi|mi-tv-repair-noida)$"
   }
 ]

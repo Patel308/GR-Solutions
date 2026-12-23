@@ -46,7 +46,7 @@ export function GET() {
     '',
     '## Brands serviced',
     '',
-    `Brand pages exist for each brand in each of: ${cities.map((c) => c.name).join(', ')}.`,
+    `All brands are repaired in ${cities.map((c) => c.name).join(', ')}. Each link opens the brand's Delhi page, which links to its other city pages.`,
     '',
     ...brands.map(
       (brand) => `- [${brand.displayName} TV Repair](${url}/services/${brand.slugSegment}-delhi): ${brand.panelTypes} panels`,

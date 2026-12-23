@@ -1,4 +1,7 @@
-import { repairPriceBands, panelPriceBands } from './pricing';
+import { repairPriceBands, panelPriceBands, panelPriceBySize } from './pricing';
+
+// [LED, QLED, OLED] panel bands as running text, by size group.
+const panelBands = panelPriceBands.map((row) => row.bands.map((band) => band.replace(' - ', '–')));
 
 // City cost guides.
 //
@@ -480,7 +483,7 @@ export const costGuideArticles = [
   {
     slug: 'tv-screen-replacement-cost-delhi-ncr',
     publishedAt: '2026-09-25',
-    updatedAt: '2026-09-25',
+    updatedAt: '2026-12-24',
     title: 'TV Screen Replacement Cost in Delhi NCR',
     metaTitle: 'TV Screen Replacement Cost Delhi NCR | Is It Worth It?',
     metaDescription:
@@ -518,6 +521,14 @@ export const costGuideArticles = [
       {
         heading: 'What panel replacement actually costs',
         priceTable: { rows: panelPriceBands, caption: 'Panel replacement price bands in Delhi NCR' },
+      },
+      {
+        heading: 'Panel price by TV size, 32 to 75 inch',
+        body:
+          'These are part prices for one brand, Samsung, because it is the clearest public list we found for India. Use them to check a quote: if you are asked for far more than the top of the range for your size, ask why.',
+        table: panelPriceBySize,
+        closing:
+          'A complete display panel comes with its light layers and frame. An open cell is only the front glass layer, so it often costs less, but the technician has to build it into your old backlight. That takes longer and dust or pressure marks are a real risk. Ask which of the two your quote is for.',
       },
       {
         heading: 'Why panels cost so much',
@@ -568,7 +579,22 @@ export const costGuideArticles = [
       {
         question: 'How much does TV screen replacement cost in Delhi NCR?',
         answer:
-          'Panel replacement is the most expensive television repair and typically costs a large share of a comparable new set. The exact figure depends on screen size, panel type and model availability, and is confirmed only after inspection.',
+          `In the Delhi NCR market, an LED panel with fitting is about ₹${panelBands[0][0]} on 32–43 inch TVs, ₹${panelBands[0][1]} on 44–55 inch and ₹${panelBands[0][2]} on 56 inch and above. QLED and OLED panels cost more. Your exact price is confirmed after inspection.`,
+      },
+      {
+        question: 'What is the 55-inch TV screen replacement cost?',
+        answer:
+          `For a 55-inch TV, plan for about ₹${panelBands[0][1]} for an LED panel, ₹${panelBands[1][1]} for QLED and ₹${panelBands[2][1]} for OLED, including fitting. Compare that with the price of a similar new 55-inch TV before you agree.`,
+      },
+      {
+        question: 'What is the 65-inch TV screen replacement cost?',
+        answer:
+          `Large panels cost the most. For 56 inch and above, the Delhi NCR range is about ₹${panelBands[0][2]} for LED, ₹${panelBands[1][2]} for QLED and ₹${panelBands[2][2]} for OLED, including fitting.`,
+      },
+      {
+        question: 'Is a display repair different from a screen replacement?',
+        answer:
+          'Yes. Many display problems are not the screen at all. Backlight, T-Con and power faults can make the picture dark or striped, and each costs much less than a panel. Only cracked glass or damage inside the panel needs a replacement screen.',
       },
       {
         question: 'Is TV screen replacement worth it?',

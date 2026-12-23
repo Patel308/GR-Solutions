@@ -5,7 +5,8 @@ import PageCTA from '@/components/PageCTA';
 import { TrustBand } from '@/components/TrustStrip';
 import LinkTiles from '@/components/page/LinkTiles';
 import SectionHead from '@/components/page/SectionHead';
-import { brands, brandServicePages } from '@/data/brandServicePages';
+import { brands } from '@/data/brandServicePages';
+import { servicePath } from '@/data/mergedServicePages';
 import { cities } from '@/data/localServicePages';
 import { siteConfig, entityIds } from '@/data/siteConfig';
 import { buildTitle, clampDescription } from '@/data/seo';
@@ -108,7 +109,7 @@ export default function BrandsHubPage() {
                   {cities.map((city) => (
                     <Link
                       key={city.slug}
-                      href={`/services/${brand.slugSegment}-${city.slug}`}
+                      href={servicePath(`${brand.slugSegment}-${city.slug}`)}
                       className="chip min-h-12 justify-center px-3 text-navy-700 transition-colors hover:border-navy-300 hover:bg-navy-50"
                     >
                       {city.name}
@@ -141,7 +142,7 @@ export default function BrandsHubPage() {
       <PageCTA
         badge="BRAND TV REPAIR"
         title="Know your TV brand and model? Get it inspected."
-        description={`GR Solution covers ${brandServicePages.length} brand and city combinations across Delhi NCR with doorstep inspection and an estimate before any paid work begins.`}
+        description={`GR Solution covers ${brands.length * cities.length} brand and city combinations across Delhi NCR with doorstep inspection and an estimate before any paid work begins.`}
       />
     </main>
   );

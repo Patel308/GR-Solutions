@@ -1,3 +1,5 @@
+const mergedServicePages = require('./data/mergedServicePages.json');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
@@ -87,6 +89,12 @@ const nextConfig = {
       ...serviceHtmlRedirects.map(([slug, destination]) => ({
         source: `/services/${slug}.html`,
         destination,
+        permanent: true,
+      })),
+      // Thin city pages merged on 24 Dec 2026 (data/mergedServicePages.js).
+      ...mergedServicePages.map(({ from, to }) => ({
+        source: `/services/${from}`,
+        destination: `/services/${to}`,
         permanent: true,
       })),
       ...legacyServiceRedirects.map(([source, destination]) => ({

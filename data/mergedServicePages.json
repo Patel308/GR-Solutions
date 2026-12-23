@@ -1,0 +1,12 @@
+[
+  { "from": "plasma-tv-repair-delhi", "to": "plasma-tv-repair" },
+  { "from": "plasma-tv-repair-noida", "to": "plasma-tv-repair" },
+  { "from": "plasma-tv-repair-greater-noida", "to": "plasma-tv-repair" },
+  { "from": "plasma-tv-repair-ghaziabad", "to": "plasma-tv-repair" },
+  { "from": "curved-tv-repair-delhi", "to": "curved-tv-repair" },
+  { "from": "curved-tv-repair-noida", "to": "curved-tv-repair" },
+  { "from": "curved-tv-repair-greater-noida", "to": "curved-tv-repair" },
+  { "from": "curved-tv-repair-ghaziabad", "to": "curved-tv-repair" },
+  { "from": "oled-qled-tv-repair-greater-noida", "to": "oled-qled-tv-repair" },
+  { "from": "panasonic-tv-repair-greater-noida", "to": "panasonic-tv-repair-noida" }
+]

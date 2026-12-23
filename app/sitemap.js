@@ -25,6 +25,13 @@ const LAST_REVIEWED = {
 // The later of two YYYY-MM-DD dates.
 const latest = (a, b) => (a > b ? a : b);
 
+// A page's own review date, its revision's date, or its group's date: the latest wins.
+function lastReviewed(page, groupDate) {
+  const revision = getServicePageRevision(page.slug);
+  const own = revision ? revision.reviewedAt || serviceContentReviewedAt : page.reviewedAt || '';
+  return latest(own, groupDate);
+}
+
 export default function sitemap() {
   const staticPages = Object.values(pageMetadata)
     // /landing is a conversion page with no unique organic value and no internal
@@ -39,14 +46,14 @@ export default function sitemap() {
 
   const servicePages = services.map((service) => ({
     url: `${siteConfig.url}/services/${service.slug}`,
-    lastModified: LAST_REVIEWED.service,
+    lastModified: latest(service.reviewedAt || '', LAST_REVIEWED.service),
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
 
   const localPages = localServicePages.map((page) => ({
     url: `${siteConfig.url}/services/${page.slug}`,
-    lastModified: getServicePageRevision(page.slug) ? latest(serviceContentReviewedAt, LAST_REVIEWED.local) : LAST_REVIEWED.local,
+    lastModified: lastReviewed(page, LAST_REVIEWED.local),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
@@ -60,7 +67,7 @@ export default function sitemap() {
 
   const brandPages = brandServicePages.map((page) => ({
     url: `${siteConfig.url}/services/${page.slug}`,
-    lastModified: getServicePageRevision(page.slug) ? latest(serviceContentReviewedAt, LAST_REVIEWED.brand) : LAST_REVIEWED.brand,
+    lastModified: lastReviewed(page, LAST_REVIEWED.brand),
     changeFrequency: 'monthly',
     priority: 0.8,
   }));

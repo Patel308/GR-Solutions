@@ -7,6 +7,7 @@ export const blogAuthor = {
 };
 
 import { costGuideArticles } from './costGuides';
+import { panelPriceBands, repairPriceBands } from './pricing';
 import { symptomGuideArticles } from './symptomGuides';
 import { repairTrustGuides } from './repairTrustGuides';
 
@@ -78,7 +79,7 @@ const coreArticles = [
   {
     slug: 'led-tv-panel-repair-delhi',
     publishedAt: '2026-07-04',
-    updatedAt: '2026-09-25',
+    updatedAt: '2026-12-24',
     title: 'LED TV Panel Repair Delhi',
     metaTitle: 'LED TV Panel Repair Delhi | Lines & Display Guide',
     metaDescription:
@@ -99,6 +100,36 @@ const coreArticles = [
         heading: 'What is LED TV panel repair?',
         body:
           'Panel repair means evaluating the display assembly and the parts that drive it. In some cases, a line or patch may be linked to panel bonding or internal panel damage. In other cases, the visible issue is caused by a board, T-Con or connection problem. GR Solution explains this difference before customers spend on repair.',
+      },
+      {
+        heading: 'What can be repaired, and what cannot',
+        body:
+          'People use the words panel repair for very different jobs. This table separates them, so you know what a quote is really for.',
+        table: {
+          caption: 'LED TV panel problems and whether they can be repaired',
+          columns: ['Problem', 'Where it usually is', 'Can it be repaired?'],
+          rows: [
+            ['Dark screen, sound works', 'Backlight strips or driver', 'Yes, without touching the panel glass'],
+            ['Half screen, double picture', 'T-Con board', 'Usually, with a board repair or replacement'],
+            ['Lines after the TV was moved', 'Loose ribbon cable', 'Usually, by cleaning and refitting it'],
+            ['One fixed line or a block of lines', 'COF, the driver strip bonded to the panel edge', 'Yes, with panel bonding, or with a new panel if bonding does not suit it'],
+            ['Cracked glass or ink-like patch', 'The panel itself', 'No. It needs a new panel or a new TV'],
+          ],
+        },
+        links: [
+          { label: 'What different screen lines mean', href: '/blog/tv-screen-lines-vertical-horizontal' },
+          { label: 'Panel price by TV size', href: '/blog/tv-screen-replacement-cost-delhi-ncr' },
+        ],
+      },
+      {
+        heading: 'LED TV panel repair cost in Delhi',
+        body: 'Delhi NCR market ranges for the two ends of the job: a T-Con board repair, and a full LED panel when the glass is damaged.',
+        priceTable: {
+          rows: [repairPriceBands.find((row) => row.fault === 'T-Con board repair or replacement'), panelPriceBands[0]],
+          caption: 'LED TV panel repair cost by screen size',
+        },
+        closing:
+          'We can fix every TV. GR Solution does panel bonding where it suits the panel, and fits a new panel where it does not. Bonding has no single standard price, because it depends on the panel and on how many lines there are, so we check the TV and give you the price first.',
       },
       {
         heading: 'Panel lines, patches and display symptoms',
@@ -128,8 +159,9 @@ const coreArticles = [
       { label: 'Contact GR Solution', href: '/contact' },
     ],
     faqs: [
-      { question: 'Can LED TV panel lines be repaired?', answer: 'Sometimes, depending on whether the cause is panel-level damage, T-Con, board behavior or connection symptoms.' },
-      { question: 'Is panel bonding always possible?', answer: 'No. Panel bonding depends on the panel type, damage level and available repair feasibility.' },
+      { question: 'Can LED TV panel lines be repaired?', answer: 'Yes. Depending on the cause, we repair the T-Con board or connection, do panel bonding, or fit a new panel. We check the TV first and give you the price before any work.' },
+      { question: 'Is panel bonding always possible?', answer: 'Not on every panel, but we can still fix the TV. Where bonding does not suit the panel, we fit a new one. We check the TV first and give you both options with prices.' },
+      { question: 'What is COF in an LED TV?', answer: 'COF means chip on film. It is a thin strip with a small chip that joins the panel glass to its circuit board and drives a group of rows or columns. When it fails or lifts, you see a fixed line or a block of lines.' },
       { question: 'Is a black screen always a panel issue?', answer: 'No. A black screen can be backlight, power, T-Con, mainboard or panel related.' },
       { question: 'Should I repair or replace the TV?', answer: 'Compare fault type, TV age, screen condition, part availability and estimate before deciding.' },
       { question: 'Can GR Solution inspect at home?', answer: 'Many checks can start at home. If safer workshop handling is needed, the technician explains why.' },

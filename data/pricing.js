@@ -106,6 +106,36 @@ export const panelPriceBands = [
   },
 ];
 
+/**
+ * Prices by exact TV size, as published by two Indian parts sellers (read 24 Dec 2026).
+ * They are other companies' figures, not GR Solution prices, and are always shown
+ * with `note` naming the source.
+ */
+export const backlightPriceBySize = {
+  caption: 'Backlight replacement price by TV size in India',
+  columns: ['TV size', 'Parts seller’s approx. price', 'Delhi NCR range, parts and labour'],
+  rows: [
+    ['32 inch', '₹3,840', 0], ['40 inch', '₹4,800', 0], ['42 inch', '₹5,040', 0], ['43 inch', '₹5,160', 0],
+    ['50 inch', '₹6,000', 1], ['55 inch', '₹6,600', 1],
+    ['65 inch', '₹7,800', 2], ['75 inch', '₹9,000', 2], ['85 inch', '₹10,200', 2],
+  ].map(([size, price, band]) => [size, price, `₹${repairPriceBands[0].bands[band].replace(' - ', '–')}`]),
+  note: 'Parts seller’s price: approximate, published by Great Bharat Spares on 11 June 2026; its page does not say whether labour is included. Delhi NCR range: the market range for that size group. Your price is confirmed after inspection.',
+};
+
+export const panelPriceBySize = {
+  caption: 'TV panel part price by screen size in India',
+  columns: ['TV size', 'Complete display panel', 'Open cell (glass layer only)'],
+  rows: [
+    ['32 inch', '₹4,580–₹8,810', '₹5,420–₹6,630'],
+    ['43 inch', '₹10,540–₹28,620', '₹8,280–₹16,210'],
+    ['50 inch', '₹14,120–₹70,080', '₹9,990–₹13,740'],
+    ['55 inch', '₹16,850–₹1,04,530', '₹14,530–₹25,900'],
+    ['65 inch', '₹22,950–₹1,24,110', 'Not listed'],
+    ['75 inch', '₹35,760–₹2,42,190', 'Not listed'],
+  ],
+  note: 'Part prices for Samsung TVs from the 2026 Samsung Parts India list, read on 24 December 2026. Fitting is extra. From 43 inch up, the wide ranges cover every panel type, from basic LED to premium models. Other brands differ.',
+};
+
 /** Published sources the ranges above were researched from. */
 export const pricingSources = [
   {

@@ -12,6 +12,7 @@ import SectionHead from '@/components/page/SectionHead';
 import LinkTiles from '@/components/page/LinkTiles';
 import HeroMapArt from '@/components/page/HeroMapArt';
 import { getLocalityPagesByCity } from '@/data/localityPages';
+import { servicePath } from '@/data/mergedServicePages';
 import { services } from '@/data/services';
 import { repairPriceBands } from '@/data/pricing';
 import { entityIds, siteConfig } from '@/data/siteConfig';
@@ -192,7 +193,7 @@ export default function LocalityPage({ page }) {
               links={[
                 { href: page.parentHref, label: `TV Repair in ${page.cityName}` },
                 ...services.map((service) => ({
-                  href: `/services/${service.slug}-${page.citySlug}`,
+                  href: servicePath(`${service.slug}-${page.citySlug}`),
                   label: `${service.title} in ${page.cityName}`,
                 })),
               ]}

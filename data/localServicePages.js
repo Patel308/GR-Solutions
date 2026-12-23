@@ -3,6 +3,7 @@ import { buildTitle, clampDescription } from './seo';
 import { contactChannels } from './siteConfig';
 import { cityLocalFacts } from './cityLocalFacts';
 import { getServiceCityContent } from './serviceCityContent';
+import { isMergedServicePage, servicePath } from './mergedServicePages';
 import { repairPriceBands, sizeBands } from './pricing';
 
 // City cost guides, linked from the "Cost Guidance" card on each local page.
@@ -593,10 +594,10 @@ const siteContactAddress = 'C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 11009
 
 const serviceCityPages = services.flatMap((service) => {
   const profile = serviceLocalProfiles[service.slug];
-  return cities.map((city) => {
+  return cities.filter((city) => !isMergedServicePage(makeSlug(service.slug, city.slug))).map((city) => {
     const keyword = `${profile.keywordBase} ${city.name}`;
     const slug = makeSlug(service.slug, city.slug);
-    const otherCities = cities.filter((item) => item.slug !== city.slug);
+    const otherCities = cities.filter((item) => item.slug !== city.slug && !isMergedServicePage(makeSlug(service.slug, item.slug)));
     const otherServices = services.filter((item) => item.slug !== service.slug);
     const localContent = getServiceCityContent(slug);
     const facts = cityLocalFacts[city.slug];
@@ -649,9 +650,10 @@ const serviceCityPages = services.flatMap((service) => {
       })),
       otherServicesSameCity: otherServices.map((item) => {
         const otherProfile = serviceLocalProfiles[item.slug];
+        const itemSlug = makeSlug(item.slug, city.slug);
         return {
-          label: `${otherProfile.keywordBase} ${city.name}`,
-          href: `/services/${makeSlug(item.slug, city.slug)}`,
+          label: isMergedServicePage(itemSlug) ? otherProfile.keywordBase : `${otherProfile.keywordBase} ${city.name}`,
+          href: servicePath(itemSlug),
         };
       }),
     };
@@ -828,10 +830,13 @@ function shortTopics(topics) {
 export const cityTvRepairPages = cities.map((city) => {
   const profile = genericTvCityProfiles[city.slug];
   const otherCities = cities.filter((item) => item.slug !== city.slug);
-  const serviceLinks = services.map((service) => ({
-    label: `${service.title} ${city.name}`,
-    href: `/services/${service.slug}-${city.slug}`,
-  }));
+  const serviceLinks = services.map((service) => {
+    const slug = makeSlug(service.slug, city.slug);
+    return {
+      label: isMergedServicePage(slug) ? service.title : `${service.title} ${city.name}`,
+      href: servicePath(slug),
+    };
+  });
 
   return {
     slug: `tv-repair-${city.slug}`,
@@ -936,7 +941,7 @@ export const cityTvRepairPages = cities.map((city) => {
       // only 4 internal links and were not indexed). Listed here rather than imported
       // from brandServicePages.js, which already imports this file.
       ...[['oneplus', 'OnePlus'], ['tcl', 'TCL'], ['panasonic', 'Panasonic'], ['vu', 'Vu'], ['philips', 'Philips'], ['hisense', 'Hisense'], ['toshiba', 'Toshiba']]
-        .map(([slug, name]) => ({ label: `${name} TV Repair ${city.name}`, href: `/services/${slug}-tv-repair-${city.slug}` })),
+        .map(([slug, name]) => ({ label: `${name} TV Repair ${city.name}`, href: servicePath(`${slug}-tv-repair-${city.slug}`) })),
     ],
     tvTypesCovered,
   };

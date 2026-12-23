@@ -1,8 +1,13 @@
-import { repairPriceBands } from './pricing';
+import { panelPriceBands, repairPriceBands } from './pricing';
+
+// Price bands by size group: 0 = 32–43 inch, 1 = 44–55 inch, 2 = 56 inch and above.
+const repairBand = (fault, size) => repairPriceBands.find((row) => row.fault === fault).bands[size].replace(' - ', '–');
+const panelBand = (type, size) => panelPriceBands.find((row) => row.fault === `${type} panel replacement`).bands[size].replace(' - ', '–');
 
 // Editorial revisions for the nine highly repetitive URLs in the indexing report.
 // Keep diagnostic advice conditional: these are not invented customer jobs or
 // claims about the prevalence of faults in a particular neighbourhood.
+// An entry changed later carries its own `reviewedAt`; both feed the sitemap <lastmod>.
 export const serviceContentReviewedAt = '2026-10-25';
 
 export const servicePageRevisions = {
@@ -279,45 +284,6 @@ export const servicePageRevisions = {
     ],
     cta: 'Request Vu support with the full product label, an honest symptom description and your Greater Noida location.',
   },
-  'plasma-tv-repair-ghaziabad': {
-    answer: 'GR Solution assesses plasma TV repair in Ghaziabad by checking the fault, the panel condition and the availability of ageing parts. A plasma has no LED backlight strips. Clicking, a blank glowing display or heat-related shutdown needs investigation of the relevant power and sustain circuitry before spending is approved.',
-    sections: [
-      {
-        heading: 'Decide whether the plasma has one repairable fault',
-        paragraphs: [
-          'An older set can still be useful when a single power or sustain-board problem is identified and a suitable part can be obtained. Its age does not prove that repair is impossible. Equally, a television with multiple faults, damaged glass or unavailable assemblies should not receive a succession of speculative replacements simply because it was expensive when new.',
-          'Describe the first failure as precisely as possible: a click without startup, repeated protection shutdown, abnormal colour or sound behind a blank screen. Report whether the issue appears immediately or after the set warms. A technician must verify the relationship between the power, control and sustain sections; the sound of a relay alone cannot identify which board failed.',
-        ],
-      },
-      {
-        heading: 'Treat weight and ventilation as part of the Ghaziabad job',
-        paragraphs: [
-          'Plasma televisions are substantially heavier than many modern flat screens. For Vaishali or Vasundhara builder floors, say whether the stairs turn sharply and whether a lift is usable. For an Indirapuram tower, arrange entry and service-lift permission if transport is eventually required. Leave the television on its support until a safe plan has been agreed.',
-          'A set that switches off when hot needs more than repeated cooling and restarting. Keep the external vents unobstructed and note whether the TV sits inside a tight cabinet. Do not remove covers to clean internal boards: plasma circuitry can retain dangerous charge after unplugging. Internal diagnosis belongs to a trained technician.',
-        ],
-      },
-    ],
-    table: {
-      caption: 'Plasma repair decisions for a Ghaziabad household',
-      columns: ['Observed condition', 'Question before buying parts', 'Practical decision'],
-      rows: [
-        ['One startup fault; screen was previously normal', 'Can the failed circuit and matching part be confirmed?', 'Consider a defined board repair'],
-        ['Shutdown after warming inside a cabinet', 'Cooling restriction, supply issue or protection fault?', 'Diagnose the heat trigger before reuse'],
-        ['Several symptoms plus unavailable assemblies', 'Will one repair leave other expensive faults?', 'Compare replacement rather than repeated spending'],
-      ],
-    },
-    preparationHeading: 'Gather history without opening the enclosure',
-    preparation: ['Photograph the model and record any protection blink sequence.', 'Describe past repairs, clicking and time until shutdown.', 'Tell us the floor and approximate screen size before collection is discussed.'],
-    costHeading: 'Set a spending ceiling for an ageing plasma',
-    cost: 'A Ghaziabad plasma estimate needs to account for the actual assembly, sourcing and the risk of other age-related faults. Ask whether a proposed part is new, refurbished or repaired, and what terms cover the work. General LED strip prices do not apply to plasma technology. Confirm any transport cost separately, then compare the total with a suitable replacement television before authorising a difficult parts search.',
-    coverage: 'Service enquiries include Kaushambi, Sahibabad, Indirapuram, Vaishali, Vasundhara, Raj Nagar Extension and Crossings Republik. Appointment feasibility is checked from the New Kondli workshop and depends on the television and access.',
-    faqs: [
-      { question: 'Can plasma backlight strips be replaced to restore the picture?', answer: 'A plasma panel produces its image without an LED strip backlight. A blank or unstable picture requires plasma-specific checks, including power, sustain and control functions. Advice intended for an LED set can be misleading here.' },
-      { question: 'Does clicking mean the plasma power board is definitely bad?', answer: 'No. Protection behaviour can be triggered by a fault elsewhere, and relay sounds are only a clue. Testing must establish the failed section before a replacement board is justified.' },
-      { question: 'Is every old plasma worth collecting for repair?', answer: 'No. Share the model, condition and fault history first. If compatible parts are unavailable or the likely expense is impractical, discussing replacement may avoid paying to move a heavy set unnecessarily.' },
-    ],
-    cta: 'Send the plasma model and fault history to discuss inspection feasibility at your Ghaziabad address.',
-  },
   'oled-qled-tv-repair-noida': {
     answer: 'OLED and QLED TV repair in Noida begins with identifying the display technology. GR Solution inspects premium televisions independently and explains whether the symptom involves settings, power, boards, illumination or the panel. OLED uses self-emitting pixels; QLED is LCD-based and uses a backlight, so repair options differ.',
     sections: [
@@ -427,6 +393,235 @@ export const servicePageRevisions = {
       { question: 'Do you visit Expressway societies such as Sector 137?', answer: 'Yes. The Expressway sectors are the longer Noida visits, so share the tower, floor and gate-pass details when you book.' },
     ],
     cta: 'Share your Samsung model number, the Self Diagnosis result and your Noida sector to arrange an out-of-warranty repair visit.',
+  },
+  // 24 Dec 2026. The four pages below were "crawled, not indexed" or had no clicks in
+  // 120 days (GSC, 24 Dec 2026); the Panasonic city pages shared 86% of their text.
+  // OLED care facts: LG owner's manual and Sony support (pixel refresh runs in standby
+  // and needs mains power). Panasonic facts: panasonic.com/in warranty page (one year
+  // from invoice date) and store.in.panasonic.com model names. Local facts:
+  // cityLocalFacts.js and serviceCityContent.js. Prices: data/pricing.js.
+  'oled-qled-tv-repair-delhi': {
+    reviewedAt: '2026-12-24',
+    answer: `GR Solution repairs OLED and QLED TVs at home across Delhi, starting with a free diagnosis. A dead set, a frozen screen or a dark QLED picture is often a board, power or backlight fault that can be fixed. A damaged OLED panel is different: on a 44–55 inch set it costs roughly ₹${panelBand('OLED', 1)} to replace in the Delhi NCR market, so we compare it with a new TV before you decide.`,
+    sections: [
+      {
+        heading: 'Faint logo or shadow on an OLED? Leave it on standby first',
+        paragraphs: [
+          'OLED TVs clean up temporary image retention on their own, but only while the set is on standby. LG’s owner manual says its pixel refresher will not run if the power cord is unplugged or the mains is off. Many homes switch the TV off at the wall every night, so the cycle never gets a chance.',
+          'Turn the TV off with the remote and leave the wall switch on overnight. If the shadow has faded by morning, you do not need a repair. If the same mark is still there after a few nights, it may be permanent wear in the panel, and no board repair will remove that. We will tell you which one it is before any money is spent.',
+        ],
+      },
+      {
+        heading: 'A QLED can usually be repaired like any LED TV',
+        paragraphs: [
+          'The names sound alike, but a QLED is an LED TV with an extra colour layer. It has a backlight, a power board and a mainboard, and each can be repaired without touching the screen. Dark zones, a dim picture or sound with no picture usually lead us to the backlight and its driver.',
+          'Before booking, switch off eco mode and the ambient light sensor in the picture settings. Both can make a healthy QLED look dull in the evening. If the picture is still uneven on the TV’s own menu, the fault is inside the set.',
+        ],
+      },
+      {
+        heading: 'How a visit works for a big screen in Delhi',
+        paragraphs: [
+          'Moving a large, thin panel is the riskiest part of the job, so we repair at home wherever the fault allows. Power boards, mainboards and software problems normally stay in your living room. Backlight and panel work needs the set taken down, and that takes two people.',
+          'We start from New Kondli in East Delhi. Mayur Vihar, Laxmi Nagar and Preet Vihar are short trips. South Delhi, Dwarka and Rohini are cross-city journeys, so they are booked into a time window. If you live in a builder floor without a lift, tell us the floor and the screen size when you call.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'OLED and QLED problems: what to try, and what it usually means',
+      columns: ['What you see', 'Try this first', 'What it usually means'],
+      rows: [
+        ['Faint logo that stays on an OLED', 'Standby overnight with the wall switch on', 'Temporary retention if it fades; panel wear if it does not'],
+        ['Dark zones on a QLED', 'Turn off eco and ambient light modes', 'Backlight zone or driver, repairable'],
+        ['Dead after a power cut or voltage spike', 'Try another wall socket once, then leave it off', 'Power board fault, usually fixed at home'],
+        ['Thin coloured line from top to bottom', 'Open the TV menu and see if the line crosses it', 'Panel driver or panel; get a written quote'],
+        ['Cracked glass', 'Switch it off and do not press the screen', 'New panel or new TV'],
+      ],
+    },
+    preparationHeading: 'Have these ready when you call',
+    preparation: [
+      'The model number from the back label or the settings menu.',
+      'A photo of the fault on the TV’s own menu, not on a film.',
+      'Your Delhi locality, floor, and whether there is a lift.',
+      'The invoice, in case the TV or its panel is still under warranty.',
+    ],
+    costHeading: 'What OLED and QLED repair costs in Delhi',
+    cost: `Board and power faults cost far less than a panel. As a guide to the Delhi NCR market, a mainboard repair on a 44–55 inch set runs about ₹${repairBand('Mainboard / motherboard repair', 1)} and a power board about ₹${repairBand('Power supply board repair or replacement', 1)}, parts and labour included. A QLED panel of the same size is about ₹${panelBand('QLED', 1)}. Your own figure depends on the exact model, and you get it in writing before paid work starts.`,
+    coverage: 'OLED and QLED visits cover East, South, West, North and Central Delhi from our New Kondli workshop. East Delhi has the shortest wait. For a 65-inch or larger set, mention how it is mounted so that two people are sent. Workshop: GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096.',
+    faqs: [
+      { question: 'Can OLED burn-in be repaired in Delhi?', answer: 'Temporary image retention often clears when the TV runs its own refresh cycle on standby. Permanent burn-in is wear inside the panel, and only a new panel removes it. We check which one you have before quoting.' },
+      { question: 'How much does a new OLED panel cost?', answer: `In the Delhi NCR market, roughly ₹${panelBand('OLED', 1)} for a 44–55 inch OLED and ₹${panelBand('OLED', 2)} for 56 inches and above, including fitting. Always compare that with the price of a similar new TV.` },
+      { question: 'Is a black OLED screen a backlight problem?', answer: 'No. An OLED has no backlight, because each pixel makes its own light. A black OLED screen with sound points to a board, power or panel fault.' },
+      { question: 'Do you repair 65-inch and 77-inch TVs at home?', answer: 'Yes, wherever the fault allows. Large panels are handled by two people. Power, mainboard and software repairs normally do not need the set to leave your home.' },
+    ],
+    cta: 'Send the model number and a photo of the fault, and we will tell you what it is likely to be before we visit your Delhi address.',
+  },
+  'oled-qled-tv-repair-ghaziabad': {
+    reviewedAt: '2026-12-24',
+    answer: 'For OLED and QLED TV repair in Ghaziabad, check your warranty first, then call GR Solution. We diagnose the TV free at your home in Indirapuram, Vaishali, Vasundhara, Kaushambi, Raj Nagar Extension or Crossings Republik, and give you a written price. Patchy brightness on a QLED is usually repairable. A panel cracked by a knock often costs nearly as much as a new TV, and we will say so.',
+    sections: [
+      {
+        heading: 'Is the TV still covered? Check before you pay anyone',
+        paragraphs: [
+          'Many premium TVs in Ghaziabad’s newer societies are only a few years old. Look for the purchase invoice and any extended plan the shop sold with the set. Some brands also cover the panel for longer than the rest of the TV, so read the card rather than guess.',
+          'If the fault is covered, book with the brand. Opening the set yourself, or letting an independent repairer open it, can affect that cover. Accidental damage, such as a child’s toy hitting the screen, is normally outside a standard warranty, and that is when an independent price is worth having.',
+        ],
+      },
+      {
+        heading: 'Cloudy, patchy or half-dark picture on a QLED',
+        paragraphs: [
+          'Bright corners, grey clouds on night scenes or one dark block usually come from the backlight behind the panel, not from the panel itself. Larger QLEDs light the screen in separate zones. When one zone or its driver fails, only that part of the picture goes dark.',
+          'You can help us by playing a plain grey picture and taking one photo from the front. Do this on the TV’s own app or menu, not only through the set-top box. If the patch shows on every source, the TV needs a technician. If it shows on one HDMI input only, change the cable before booking.',
+        ],
+      },
+      {
+        heading: 'The set died when the power came back',
+        paragraphs: [
+          'Ghaziabad’s supply comes from PVVNL, and storms and summer peaks bring voltage swings. A premium TV that goes dead at the moment power returns usually has a power board fault. That is good news, because the expensive panel is often untouched.',
+          'Do not keep pressing the power button. Unplug the TV, wait, and try it once on a different socket. If it is still dead, leave it unplugged until we have checked it. A good surge protector afterwards costs little compared with a second repair.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Repair or replace: typical Delhi NCR prices for a premium TV',
+      columns: ['Job, parts and labour', '44–55 inch', '56 inch and above', 'Usually worth it?'],
+      rows: [
+        ['Power board', `₹${repairBand('Power supply board repair or replacement', 1)}`, `₹${repairBand('Power supply board repair or replacement', 2)}`, 'Yes'],
+        ['Mainboard', `₹${repairBand('Mainboard / motherboard repair', 1)}`, `₹${repairBand('Mainboard / motherboard repair', 2)}`, 'Yes, on most sets'],
+        ['QLED backlight', `₹${repairBand('Backlight / LED strip replacement', 1)}`, `₹${repairBand('Backlight / LED strip replacement', 2)}`, 'Yes, if the panel is healthy'],
+        ['QLED panel', `₹${panelBand('QLED', 1)}`, `₹${panelBand('QLED', 2)}`, 'Compare with a new TV'],
+        ['OLED panel', `₹${panelBand('OLED', 1)}`, `₹${panelBand('OLED', 2)}`, 'Only on newer, costly sets'],
+      ],
+      note: 'Market ranges, not a fixed quote. Sources are listed on the pricing page.',
+    },
+    preparationHeading: 'Before we come to your society',
+    preparation: [
+      'Tell us the tower and flat number, and arrange the gate entry.',
+      'Say whether the TV is on a stand or fixed close to the wall.',
+      'Keep the invoice and any extended-warranty card in hand.',
+      'For a builder floor in Vaishali or Vasundhara, tell us the floor and whether there is a lift.',
+    ],
+    costHeading: 'How we price a premium TV repair',
+    cost: 'First we find the failed part, free of charge. Then you get one written price for that repair. If the panel is the problem, we put the panel price next to the price of a similar new TV, so you can see whether the repair makes sense. You can say no at that point and owe nothing for the diagnosis.',
+    coverage: 'Kaushambi, Vaishali and Indirapuram are close to our New Kondli workshop, nearer than much of South Delhi. Raj Nagar Extension and Crossings Republik are longer trips, so book those a little ahead. Same-day visits are available across Ghaziabad, with the slot confirmed on the call. Workshop: GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096.',
+    faqs: [
+      { question: 'Why does my QLED look cloudy in dark scenes?', answer: 'Uneven brightness in dark scenes usually comes from the backlight zones behind the panel. It can normally be repaired without replacing the screen.' },
+      { question: 'A child hit the TV and now there is a line. Can it be fixed?', answer: 'If the panel is damaged inside, the line will not go away without a new panel. If the knock only loosened a connection, it may be repairable. We check that first and then give you both prices.' },
+      { question: 'Do you offer same-day OLED or QLED visits in Ghaziabad?', answer: 'Yes, same-day visits are available across Ghaziabad. The exact time slot is confirmed when you call. If a special part is needed, the repair itself may take longer.' },
+      { question: 'Will an independent repair affect my warranty?', answer: 'It can. If the TV is still under the manufacturer warranty or an extended plan, contact the brand first.' },
+    ],
+    cta: 'Tell us the TV model, what you see on the screen and your Ghaziabad society, and we will confirm a visit slot.',
+  },
+  'panasonic-tv-repair-delhi': {
+    reviewedAt: '2026-12-24',
+    metaDescription: 'Panasonic TV repair in Delhi for older Viera LED, LCD and plasma sets and newer smart TVs. Free diagnosis, parts checked first, written estimate. Independent.',
+    answer: 'GR Solution repairs Panasonic TVs at home across Delhi, from older Viera LCD, LED and plasma sets to newer smart models. Many Panasonic TVs still in use here are past ten years old, so we check two things first: which part has failed, and whether that part can still be bought. Diagnosis is free, and you get a written price before any paid work.',
+    sections: [
+      {
+        heading: 'Read the model number: it tells us what you own',
+        paragraphs: [
+          'Panasonic TVs sold in India have a model number that starts with TH, printed on the back label. In newer models the screen size comes next, so TH-43PS550DX is a 43-inch set. On many older Viera models there is a letter before the size: L for an LCD or LED set and P for a plasma.',
+          'That one letter changes the whole job. A plasma has no backlight strips, runs hot and is very heavy. An LED set of the same age is lighter and its strips and boards are easier to match. Send us a photo of the label and we can check parts before we travel.',
+        ],
+      },
+      {
+        heading: 'Red light blinking and the TV will not start',
+        paragraphs: [
+          'When a Panasonic TV finds a fault inside, it can switch itself off and blink the power light. Count the blinks between the pauses, write the number down and tell us. The count is a clue to which section is unhappy, but it does not prove that a particular board has failed.',
+          'Unplug the TV for a few minutes and try it once. If the light blinks again, leave it off. Starting it over and over does not clear the fault and can stress the power board. On older sets the power board is the first thing we test, because its capacitors age with heat.',
+        ],
+      },
+      {
+        heading: 'Is an old Panasonic worth repairing?',
+        paragraphs: [
+          'Often yes, if one part has failed and the screen is still good. A power board, a sound fault or a dead HDMI port is a small job next to the price of a new TV. If the picture has several problems at once, or the panel glass is damaged, the money is better spent on a new set.',
+          'Parts decide the rest. Boards for popular models can sometimes still be found in Delhi’s component markets, and some boards can be repaired instead of replaced. If neither is possible, we tell you before you pay for anything.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Panasonic TV faults we check in Delhi homes',
+      columns: ['Fault', 'What we test', 'Likely result'],
+      rows: [
+        ['Red light blinks, no picture', 'Power board, then mainboard', 'Board repair if the part is available'],
+        ['Takes a long time to start', 'Ageing capacitors on the power board', 'Small board repair'],
+        ['Old LCD picture is dim or pink', 'Lamp or LED backlight and its supply', 'Backlight repair if the panel is good'],
+        ['Plasma switches off when hot', 'Blocked vents, then power and sustain boards', 'Repair only if boards can be found'],
+        ['No signal from the set-top box', 'Cable and source, then the HDMI port', 'Often a cable; sometimes a port repair'],
+      ],
+    },
+    preparationHeading: 'What to tell us about the TV',
+    preparation: [
+      'The full TH model number from the back label.',
+      'How many times the red light blinks, if it does.',
+      'Roughly how old the TV is, and any earlier repair.',
+      'Your colony, floor, and whether there is a lift for a heavy set.',
+    ],
+    costHeading: 'Panasonic TV repair prices in Delhi',
+    cost: `For a 32–43 inch LED or LCD set, the Delhi NCR market range is about ₹${repairBand('Power supply board repair or replacement', 0)} for a power board, ₹${repairBand('Audio / speaker circuit repair', 0)} for a sound fault and ₹${repairBand('HDMI / input port repair', 0)} for an HDMI port, parts and labour included. Rare parts for old models can cost more, so we confirm the price for your model before you agree.`,
+    coverage: 'We visit homes across Delhi from New Kondli. East Delhi areas such as Mayur Vihar, Laxmi Nagar and Preet Vihar are the quickest to reach. Dwarka, Rohini and South Delhi are booked a little ahead. Heavy plasma sets are repaired where they stand whenever possible. Workshop: GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096.',
+    faqs: [
+      { question: 'Do you still repair old Panasonic Viera TVs?', answer: 'Yes, if the part can be found or the board can be repaired. Send the model number first and we will check before the visit.' },
+      { question: 'What does a blinking red light on a Panasonic TV mean?', answer: 'The TV has found an internal fault and shut itself down. The number of blinks is a clue to where the fault is. Testing is still needed to find the failed part.' },
+      { question: 'Can a Panasonic plasma TV be repaired in Delhi?', answer: 'Sometimes. It depends on whether the power or sustain board for that model is available. Plasma TVs are no longer made, so we check parts before quoting.' },
+      { question: 'Are you a Panasonic service centre?', answer: 'No. GR Solution is an independent TV repair service. If your Panasonic TV is under warranty, contact Panasonic India first.' },
+    ],
+    cta: 'Send a photo of the back label and tell us what the TV is doing. We will check parts and then arrange your Delhi visit.',
+  },
+  'panasonic-tv-repair-noida': {
+    reviewedAt: '2026-12-24',
+    metaDescription: 'Panasonic TV out of warranty in Noida or Greater Noida? Independent home repair, free diagnosis and a written estimate. Not a Panasonic service centre.',
+    answer: 'Looking for a Panasonic TV service centre in Noida? If the set is less than a year old, call Panasonic India: its standard TV warranty runs one year from the invoice date. After that, GR Solution can repair it at your home in Noida or Greater Noida, with a free diagnosis and a written price first. We are independent and not a Panasonic-authorised service centre.',
+    sections: [
+      {
+        heading: 'Panasonic’s warranty, or an independent repair?',
+        paragraphs: [
+          'Panasonic India’s warranty page says the company covers manufacturing defects in its LED TVs for one year from the date on the purchase invoice. It also says a repair during that year does not extend the period, and that the cover does not pass to a second owner. So find the invoice first.',
+          'Inside that year, or with an extended plan, use Panasonic. Outside it, you are free to compare. Ask any repairer three things: what failed, what the full price is including parts, and what warranty the repair carries. We answer all three in writing, and the diagnosis costs nothing.',
+        ],
+      },
+      {
+        heading: 'Smart TV problems on newer Panasonic models',
+        paragraphs: [
+          'Panasonic’s current range in India includes Google TV models such as the PX740 and PX750 series. If one app fails but the rest work, the TV hardware is probably fine. Update the app, restart the router and check the TV’s storage before you book a visit.',
+          'It is a different story if the TV sticks on the logo or restarts by itself on every input. We try the software steps for that model first. If it still will not settle, we test the power supply and the mainboard, because an unstable supply can look exactly like bad software.',
+        ],
+      },
+      {
+        heading: 'Visits in Noida sectors and Greater Noida',
+        paragraphs: [
+          'Sectors 15, 16 and 18 are just across the border from our New Kondli workshop. Sectors 62 and 63 are a moderate drive, and Sectors 75, 76, 104 and the Expressway belt take longer. Most societies want a gate entry in advance, so share the tower and flat number when you book.',
+          'We cover Greater Noida from the same team, including Alpha, Beta, Gamma, Pari Chowk and Greater Noida West. It is a 35 to 45 km drive, so we ask more questions on the phone and try to bring the right part the first time. For an old model we confirm that the part exists before setting out.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Which route fits your Panasonic TV?',
+      columns: ['Your situation', 'Best first step', 'Why'],
+      rows: [
+        ['Under one year old, with invoice', 'Panasonic India support', 'Manufacturing defects are covered'],
+        ['Extended plan still running', 'The plan provider', 'Outside repair may affect the plan'],
+        ['Out of warranty, screen not broken', 'Free diagnosis at home', 'Board, sound and backlight faults are usually repairable'],
+        ['Screen cracked', 'Compare a panel price with a new TV', 'Standard warranty normally excludes breakage'],
+        ['Second-hand Panasonic TV', 'Independent repair', 'The warranty does not transfer to a new owner'],
+      ],
+    },
+    preparationHeading: 'Four details that save a second trip',
+    preparation: [
+      'Model number and invoice date.',
+      'Whether the fault shows on every input or only one app.',
+      'Sector or society, tower and flat, and any gate-pass rule.',
+      'Whether the TV is wall-mounted, and its screen size.',
+    ],
+    costHeading: 'Panasonic repair cost in Noida and Greater Noida',
+    cost: `Prices are the same in both cities; the part and the screen size decide the bill. In the Delhi NCR market a software fix on a 32–43 inch smart TV is about ₹${repairBand('Software / firmware reset on smart TVs', 0)}, and new backlight strips on a 44–55 inch set are about ₹${repairBand('Backlight / LED strip replacement', 1)}, parts and labour included. We confirm your exact price after the free diagnosis.`,
+    coverage: 'Panasonic TV repair covers Noida’s sectors, Noida Extension, Greater Noida and Greater Noida West, arranged from GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096. Call with your address and we will confirm the slot.',
+    faqs: [
+      { question: 'Is GR Solution an authorised Panasonic service centre in Noida?', answer: 'No. We are an independent repair service. For a TV under warranty, contact Panasonic India. We repair Panasonic TVs that are out of warranty.' },
+      { question: 'How long is the Panasonic TV warranty in India?', answer: 'Panasonic India’s warranty page gives one year from the purchase date on the invoice for manufacturing defects. Check your own invoice and card for your model’s terms.' },
+      { question: 'Do you repair Panasonic TVs in Greater Noida too?', answer: 'Yes. The same team covers Alpha, Beta, Gamma, Pari Chowk, Knowledge Park and Greater Noida West. Because the drive is longer, please send the model number before the visit.' },
+      { question: 'My Panasonic smart TV is stuck on the logo. What should I do?', answer: 'Unplug it for a few minutes, remove any USB or HDMI devices and try once more. If it sticks again, it needs a check of the software, the power supply and the mainboard.' },
+    ],
+    cta: 'Share the model number, invoice date and your Noida or Greater Noida address, and we will tell you the right route.',
   },
 };
 

@@ -50,9 +50,11 @@ export const siteConfig = {
   // Shown in the key-facts block, the Ghaziabad locality pages and llms.txt. Add a
   // city here only when the business confirms it.
   sameDayVisitAreas: ['Ghaziabad'],
+  // The pin of the Google Business Profile for this address (checked 24 Dec 2026).
+  // The previous values pointed about 2.8 km north-west of it.
   geo: {
-    latitude: 28.6244,
-    longitude: 77.3185,
+    latitude: 28.6036276,
+    longitude: 77.3349607,
   },
   openingHours: {
     opens: '09:00',
