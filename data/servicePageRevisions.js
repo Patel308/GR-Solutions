@@ -623,6 +623,210 @@ export const servicePageRevisions = {
     ],
     cta: 'Share the model number, invoice date and your Noida or Greater Noida address, and we will tell you the right route.',
   },
+  // 24 Dec 2026. Indexed, but 0 clicks from 112 impressions in 90 days (GSC) and about
+  // 83% of its text matched Sony Noida. Demand (Keyword Planner, India, monthly): "sony
+  // service center delhi" 1,600, "sony tv service center delhi" 480 (+50% YoY), "sony tv
+  // red light blinking" 880, "... 6 times" 320, "sony tv motherboard price" 480.
+  // Red-light facts: Sony support article 00011057 (count is mostly 2 to 8, meaning
+  // differs by model, restart first, most cases need service). Warranty: sony.co.in
+  // articles 00206932 and 00346354 (terms differ by model and offer). Model names:
+  // Expert Reviews, April 2025. Local facts: cityLocalFacts.js. Prices: pricing.js.
+  'sony-tv-repair-delhi': {
+    reviewedAt: '2026-12-24',
+    metaDescription: 'Need a Sony TV service centre in Delhi? We repair out-of-warranty Bravia TVs at home: red light blinking, no picture, lines. Free diagnosis. Independent.',
+    answer: 'Looking for a Sony TV service centre in Delhi? If your Bravia is still under warranty, call Sony India first. If the warranty is over, GR Solution repairs it at your home anywhere in Delhi: red light blinking, sound but no picture, lines, or stuck on the Sony logo. Diagnosis is free and you get a written price before any paid work. We are independent and not a Sony-authorised service centre.',
+    sections: [
+      {
+        heading: 'Red light blinking on your Sony TV? Count the blinks',
+        paragraphs: [
+          'A Bravia uses its red light to report a fault. It blinks a few times, pauses, then repeats. Sony’s support page says the count is usually between two and eight, and that the meaning changes from model to model. So a chart from the internet may be wrong for your TV, but your count and model number together are very useful to a technician.',
+          'Try this once. Switch the TV off, pull the plug for a minute, remove every HDMI and USB device, and clear any dust from the vents. Then plug it in and start it. If the red light comes back, leave the TV off. Sony itself says most of these cases need a repair, and starting it again and again can make the damage worse.',
+          'Send us a ten-second video of the light. We can see the count, match it to your model and bring the parts that usually go with it. Common causes are the backlight, the power board and the mainboard.',
+        ],
+      },
+      {
+        heading: 'Does it really need a new motherboard?',
+        paragraphs: [
+          'If someone has told you the motherboard is dead, check before you pay. Sometimes it is. But a weak power supply can cause the same restarts and the same frozen Sony logo, and it costs much less to fix. Ask any repairer which voltage was wrong and on which board.',
+          `If the mainboard has failed, there are two ways forward: repair the board or replace it. In the Delhi NCR market this runs about ₹${repairBand('Mainboard / motherboard repair', 0)} on a 32–43 inch TV and ₹${repairBand('Mainboard / motherboard repair', 1)} on a 44–55 inch TV, parts and labour included. A power board is about ₹${repairBand('Power supply board repair or replacement', 0)} on the smaller sizes.`,
+        ],
+      },
+      {
+        heading: 'What your Sony model number tells us',
+        paragraphs: [
+          'Look at the label on the back of the set. Older Bravia TVs start with KDL, later 4K models with KD or XR, and Sony’s TVs since 2024 with a single K. The number that follows is the screen size, so KD-43X80L is a 43-inch TV and K-55S3 is a 55-inch one.',
+          'The next letter matters too. An A after the size on older models means OLED, which has no backlight at all. An X means an LED TV, where a dark screen with good sound is usually a backlight job. Knowing this before we leave the workshop is often what makes a one-visit repair possible.',
+        ],
+      },
+      {
+        heading: 'Home visits across Delhi, from Mayur Vihar to Dwarka',
+        paragraphs: [
+          'Our workshop is in New Kondli, near Mayur Vihar Phase 3. Laxmi Nagar, Preet Vihar and the rest of East Delhi are our quickest visits. For South Delhi, West Delhi, Rohini and Dwarka we give you a time window, because crossing the city takes time and we would rather be honest about it.',
+          'Delhi homes differ a lot. In a DDA flat or a builder floor without a lift, a 55-inch or larger Bravia should not go down the stairs unless it must, so we do as much as we can in your room. Tell us the floor, whether the TV is on the wall, and where we can park.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Sony Bravia problems: what to try first and what usually fixes it',
+      columns: ['What the TV does', 'Try this first', 'What usually fixes it'],
+      rows: [
+        ['Red light blinks, will not start', 'Unplug for a minute, remove all devices, try once', 'Backlight, power board or mainboard repair'],
+        ['Sound is fine, screen is dark', 'Shine a torch at the screen from the side', 'New backlight strips if you can see a faint picture'],
+        ['Stuck on the Sony or Google TV logo', 'Unplug, remove USB devices, try once', 'Software recovery, then power or mainboard repair'],
+        ['Lines or half a picture', 'Open the TV menu and see if the lines cross it', 'T-Con board, panel bonding or a new panel'],
+        ['Soundbar has no sound on HDMI ARC', 'Try another cable and check the ARC setting', 'A setting, the cable or an HDMI port repair'],
+        ['Went off after a power cut', 'Try one other wall socket, then leave it unplugged', 'Power board repair'],
+      ],
+    },
+    preparationHeading: 'Send us these on WhatsApp for a faster repair',
+    preparation: [
+      'A photo of the label on the back, with the full Sony model number.',
+      'A short video of the problem, with the red light in view.',
+      'Your area in Delhi, the floor, and whether there is a lift.',
+      'The bill, if the TV may still be under warranty.',
+    ],
+    costHeading: 'Sony TV repair cost in Delhi',
+    cost: `The failed part and the screen size decide the price. Backlight strips cost about ₹${repairBand('Backlight / LED strip replacement', 0)} on a 32–43 inch Bravia and ₹${repairBand('Backlight / LED strip replacement', 1)} on a 44–55 inch one, parts and labour included. If the screen is broken, an LED panel for a 44–55 inch TV is about ₹${panelBand('LED', 1)}, so compare that with a new set. These are Delhi NCR market ranges. Your price is fixed in writing after we check the TV.`,
+    coverage: 'We visit homes and offices in East, South, West, North and Central Delhi, seven days a week. Workshop: GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096. Repairs carry a 90-day service warranty where applicable, and the terms are written on your estimate.',
+    faqs: [
+      { question: 'Is GR Solution a Sony service centre in Delhi?', answer: 'No. We are an independent TV repair service in New Kondli, East Delhi. Contact Sony India for warranty repairs. We repair Sony Bravia TVs that are out of warranty, at your home.' },
+      { question: 'What does it mean when a Sony TV blinks red 6 times?', answer: 'It means the TV has found a fault and stopped itself. Sony says the meaning of the count differs by model, so six blinks does not point to the same part on every Bravia. Tell us the count and the model number and we will check the right section first.' },
+      { question: 'How do I know if my Sony TV is still under warranty?', answer: 'Check the date on your bill and the warranty card. Sony India’s cover depends on the model and on any offer when you bought it, and an extended plan may add more years. If you are not sure, ask Sony India before anyone opens the TV.' },
+      { question: 'How much does a Sony TV motherboard repair cost in Delhi?', answer: `In the Delhi NCR market, about ₹${repairBand('Mainboard / motherboard repair', 0)} for 32–43 inch and ₹${repairBand('Mainboard / motherboard repair', 1)} for 44–55 inch TVs, parts and labour included. We test the power supply first, because it can cause the same symptoms.` },
+      { question: 'Do you repair Sony TVs in South Delhi, Dwarka and Rohini?', answer: 'Yes, we cover all of Delhi. Those areas are across the city from our workshop, so we agree a time window with you when you book.' },
+    ],
+    cta: 'Send the model number and a short video of the problem on WhatsApp. We will tell you the likely cause and arrange a visit in Delhi.',
+  },
+  // 24 Dec 2026. Indexed, 0 clicks from 5 impressions in 90 days (GSC); mostly the same
+  // text as the other Sony pages. Demand (Keyword Planner, India, monthly): "sony service
+  // center greater noida" 70, "sony tv no sound" 170 (+53% YoY). Topics are kept apart from
+  // Sony Delhi (red light, motherboard) and Sony Ghaziabad (screen). Sound checks: Sony
+  // support article 00023579. Restart and reset: Sony articles 00171297 and 00280396.
+  // Local facts: cityLocalFacts.js. Prices: pricing.js.
+  'sony-tv-repair-greater-noida': {
+    reviewedAt: '2026-12-24',
+    metaDescription: 'Sony TV repair in Greater Noida at your home: no sound, restarting, stuck apps or dead after a power cut. Free diagnosis, written price. Independent.',
+    answer: 'GR Solution repairs Sony Bravia TVs at home in Greater Noida and Greater Noida West once the Sony warranty is over. Because it is a long drive, we first check the problem with you on a call or WhatsApp video. Some sound and software problems can be solved that way without a visit. If we do come, diagnosis is free and the price is written down before any paid work. We are not a Sony-authorised service centre.',
+    sections: [
+      {
+        heading: 'Picture is fine but there is no sound',
+        paragraphs: [
+          'Start with the setting that catches most people out. If a soundbar was ever connected, the TV may still be sending its sound there. Open Settings, find Sound or Display & Sound, and set the speakers to TV Speakers. Pull out anything plugged into the headphone socket as well, because on some models it silences the TV.',
+          'Next, play something from an app on the TV itself. If the app has sound and your set-top box does not, the box or its cable is at fault. If nothing has sound, not even the apps, the speakers or the audio circuit need testing.',
+          `An audio repair usually costs about ₹${repairBand('Audio / speaker circuit repair', 0)} on a 32–43 inch TV and ₹${repairBand('Audio / speaker circuit repair', 1)} on a 44–55 inch one in Delhi NCR, parts and labour included.`,
+        ],
+      },
+      {
+        heading: 'Google TV is slow, freezes or keeps restarting',
+        paragraphs: [
+          'Restart the TV properly first. Hold the power button on the remote until a menu appears or the TV restarts. Turning it off normally only puts it to sleep, so a stuck app can still be stuck when you switch it on again.',
+          'If one app fails and the others work, update or reinstall that app. If every app is slow, check how much storage is left and remove the ones you never open. A factory reset is the last step. It wipes your accounts, apps and picture settings, so write down your Wi-Fi password and logins before you try it.',
+          'A TV that restarts while you are only watching the set-top box is a different matter. That points away from the apps and towards the power supply or the mainboard, and a reset will not cure it.',
+        ],
+      },
+      {
+        heading: 'Inverter at home? Watch what happens at the changeover',
+        paragraphs: [
+          'Greater Noida gets its electricity from NPCL, a private company, and many houses in the Alpha, Beta, Gamma and Delta sectors have their own inverter. An old or weak inverter can give an uneven supply, and a TV’s power board is one of the parts that suffers.',
+          'Notice when your Sony goes off. If it happens at the moment the house moves to the inverter, or back to the mains, tell us. Ask an electrician to check the inverter too. If we fix only the TV and the supply stays bad, the new part is at risk.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Can it be sorted on a call, or does it need a visit?',
+      columns: ['Sony TV problem', 'What we ask you to check', 'Visit needed?'],
+      rows: [
+        ['No sound from the TV speakers', 'Speaker setting, headphone socket, one TV app', 'Only if every source is silent'],
+        ['One app will not open', 'Update the app, then restart the TV', 'Usually not'],
+        ['Remote does nothing', 'New batteries, then the button on the TV', 'If the TV button does not work either'],
+        ['Set-top box or console not detected', 'Another HDMI port and another cable', 'If no HDMI port works'],
+        ['Restarts on every source', 'Unplug for a minute, remove USB devices', 'Yes'],
+        ['Dead after a power cut or changeover', 'One other socket, then leave it unplugged', 'Yes'],
+      ],
+    },
+    preparationHeading: 'Before we drive to Greater Noida',
+    preparation: [
+      'Send the model number from the back label, so we can check for parts before we leave.',
+      'Tell us your sector and house number, or your society, tower and gate in Greater Noida West.',
+      'For a hostel or campus in Knowledge Park, ask what the gate needs to let a technician in.',
+      'Tell us if you have an inverter, a stabiliser or a generator connection.',
+    ],
+    costHeading: 'Sony TV repair cost in Greater Noida',
+    cost: `Smaller faults cost less than most people expect. In the Delhi NCR market, a software repair on a 44–55 inch TV is about ₹${repairBand('Software / firmware reset on smart TVs', 1)}, an HDMI port about ₹${repairBand('HDMI / input port repair', 1)} and a power board about ₹${repairBand('Power supply board repair or replacement', 1)}, parts and labour included. We confirm your price in writing after the free diagnosis, and you decide before any work starts.`,
+    coverage: 'We come to Alpha, Beta, Gamma, Delta, Pari Chowk, Knowledge Park, Techzone and Greater Noida West. It is usually a 35–45 km drive from our workshop, so please book ahead. We repair at your home wherever the fault allows, which saves a large screen a long journey. Workshop: GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096.',
+    faqs: [
+      { question: 'Is there a Sony service centre in Greater Noida?', answer: 'For a TV under warranty, ask Sony India for its nearest authorised centre. GR Solution is not one. We are an independent repairer and come to your home in Greater Noida for Sony TVs that are out of warranty.' },
+      { question: 'Why does my Sony TV have a picture but no sound?', answer: 'Often the TV is still set to send sound to a soundbar. Set the speakers to TV Speakers and try an app on the TV. If every source is silent, the speakers or the audio circuit need checking.' },
+      { question: 'Will a factory reset stop my Sony TV from restarting?', answer: 'Only if software is the cause. A reset erases your accounts and settings, and it cannot repair a weak power supply or a faulty mainboard. Speak to us before you try it.' },
+      { question: 'Do you come to Greater Noida West for Sony TV repair?', answer: 'Yes. Send your society, tower and flat number, and arrange the gate entry. If the TV has to be moved, we will also need the service lift.' },
+    ],
+    cta: 'Send a short video of the problem and your Sony model number on WhatsApp. We will tell you if it needs a visit and agree a time in Greater Noida.',
+  },
+  // 24 Dec 2026. Indexed, 0 clicks from 2 impressions in 90 days (GSC). Demand (Keyword
+  // Planner, India, monthly): "sony service center ghaziabad" 320, "sony tv service center
+  // ghaziabad" 40, "sony tv screen repair" 720, "sony tv panel price" 260, "sony tv lines on
+  // screen" 170 (+91% YoY). Lines and the HOME-menu test: Sony support article 00032635.
+  // Physical damage outside warranty: sony.co.in article 00206932. Same-day visits in
+  // Ghaziabad: siteConfig.sameDayVisitAreas. Local facts: cityLocalFacts.js.
+  'sony-tv-repair-ghaziabad': {
+    reviewedAt: '2026-12-24',
+    metaDescription: 'Looking for a Sony service centre in Ghaziabad? We repair out-of-warranty Sony TVs at home: screen lines, black screen, broken panel. Same-day visits.',
+    answer: 'Need a Sony service centre in Ghaziabad for a TV with lines, a dark picture or a cracked screen? Sony’s own centres handle warranty repairs. For a TV that is out of warranty, GR Solution comes to your home, with same-day visits available across Ghaziabad. We find out whether the screen can be repaired or needs a new panel, and give you a written price first. We are independent and not authorised by Sony.',
+    sections: [
+      {
+        heading: 'Lines on your Sony TV screen: do the HOME button test',
+        paragraphs: [
+          'Press HOME on the remote and look at the menu. If the lines disappear, your TV screen is probably fine. The set-top box, its cable or that HDMI port is causing them, so change the cable and try another port.',
+          'If the lines run across the menu too, the TV needs a repair. That is also the test Sony gives its own customers. It does not mean you must buy a new panel. The fault can be on the T-Con board, which feeds the picture to the screen, or in the thin strips bonded to the edge of the panel.',
+          `A T-Con board costs about ₹${repairBand('T-Con board repair or replacement', 0)} on a 32–43 inch TV and ₹${repairBand('T-Con board repair or replacement', 1)} on a 44–55 inch one in Delhi NCR, including labour. That is far below the price of most panels, so ask for it to be tested first.`,
+        ],
+      },
+      {
+        heading: 'Cracked or broken Sony screen: is it worth fixing?',
+        paragraphs: [
+          'A toy, a cricket ball or a knock while cleaning can crack the panel inside even when the front looks almost normal. You may see a spider-web mark, black patches, or lines that all start from one point. Sony India’s standard warranty does not cover physical damage to the screen, so this is normally a paid repair wherever you go.',
+          `A cracked panel cannot be repaired. It has to be replaced. For an LED model that costs about ₹${panelBand('LED', 0)} in the 32–43 inch sizes and ₹${panelBand('LED', 1)} in the 44–55 inch sizes, with fitting. If a similar new TV costs only a little more, we will tell you to buy the new one.`,
+        ],
+      },
+      {
+        heading: 'Black screen, but you can still hear the TV',
+        paragraphs: [
+          'If you can hear the programme, much of the TV is still working. In a dark room, hold a phone torch close to the screen and look for a faint picture. If you can see one, the panel is showing an image and the light behind it has gone out.',
+          'The LED strips behind the panel wear out with use, and a family TV that runs from morning to night gets there sooner. Turning the backlight setting down a little once it is repaired puts less strain on the new strips. If there is no faint picture, we check the T-Con board and the mainboard next.',
+        ],
+      },
+    ],
+    table: {
+      caption: 'What you see on the Sony screen, and what it usually means',
+      columns: ['On the screen', 'Usual cause', 'New panel needed?'],
+      rows: [
+        ['Lines on one HDMI input only', 'Cable, set-top box or port', 'No'],
+        ['Lines on every input and the menu', 'T-Con board or panel edge bonding', 'Not always'],
+        ['Spider-web crack or black patches', 'Panel broken inside', 'Yes'],
+        ['Faint picture under a torch', 'Backlight strips', 'No'],
+        ['One side darker than the other', 'Part of the backlight', 'Usually not'],
+        ['Double image or washed-out colours', 'T-Con board, sometimes the panel', 'Not always'],
+      ],
+    },
+    preparationHeading: 'What to send us before the visit',
+    preparation: [
+      'One photo of the whole screen with the HOME menu open, taken from straight in front.',
+      'One photo of the label on the back, so we can check the panel part number and price.',
+      'Your society or colony, the floor, and whether the lift works.',
+      'Please do not press on the lines or tape the screen. Pressure can spread the damage.',
+    ],
+    costHeading: 'Sony screen repair cost in Ghaziabad',
+    cost: `It depends on which part has failed. Going by Delhi NCR market prices for a 44–55 inch LED Sony, a T-Con repair is about ₹${repairBand('T-Con board repair or replacement', 1)}, new backlight strips about ₹${repairBand('Backlight / LED strip replacement', 1)} and a full panel about ₹${panelBand('LED', 1)}. OLED panels cost much more, from about ₹${panelBand('OLED', 1)} at that size. Checking is free, so you will know which one you need before you spend anything.`,
+    coverage: 'Kaushambi, Vaishali, Vasundhara and Indirapuram are a short trip from our workshop. Sahibabad is also covered; please share a clear landmark. Raj Nagar Extension and Crossings Republik take longer to reach, so call early in the day. Workshop: GR Solution, C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 110096.',
+    faqs: [
+      { question: 'Are you the Sony service centre in Ghaziabad?', answer: 'No. GR Solution is an independent repairer based in New Kondli, just across the Delhi border. Call Sony India if your TV is under warranty. Call us if the warranty is over.' },
+      { question: 'Can vertical lines on a Sony TV be repaired without a new panel?', answer: 'Sometimes. If the T-Con board or the bonding on the panel edge has failed, it can often be repaired. If the panel is cracked inside, only a new panel will remove the lines.' },
+      { question: 'What is the price of a Sony TV panel in Ghaziabad?', answer: `Delhi NCR market prices for LED panels are about ₹${panelBand('LED', 0)} for 32–43 inch and ₹${panelBand('LED', 1)} for 44–55 inch, with fitting. The exact price depends on your model number and whether the panel is available.` },
+      { question: 'Does Sony’s warranty cover a broken screen?', answer: 'Sony India’s standard warranty excludes physical damage to the screen, including cracks inside the panel. A separate protection plan may be different, so check its papers or ask Sony.' },
+      { question: 'Can you come the same day in Indirapuram or Vaishali?', answer: 'Yes, same-day visits are available across Ghaziabad. We confirm the time when you call. If your TV needs a panel or a special part, fitting it can take another visit.' },
+    ],
+    cta: 'Send a photo of the screen with the HOME menu open, plus your model number. We will tell you what it is likely to be and confirm a visit in Ghaziabad.',
+  },
 };
 
 export function getServicePageRevision(slug) {

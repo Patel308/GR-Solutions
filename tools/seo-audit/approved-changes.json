@@ -500,5 +500,25 @@
     ],
     "field": "^main copy (removed or edited|added)$",
     "scope": "^/services/(sony-tv-repair-(ghaziabad|greater-noida)|(samsung|lg|mi)-tv-repair-delhi|mi-tv-repair-noida)$"
+  },
+  {
+    "id": "sony-delhi-rewrite-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (\"ok do it now\"): full content rewrite of /services/sony-tv-repair-delhi through servicePageRevisions (indexed, 0 clicks from 112 impressions in 90 days, about 83% the same as Sony Noida). Title, H1, URL and canonical unchanged; existing revision template, no design change.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^(?!head\\.(title|canonical|robots)$).*$",
+    "scope": "^/services/sony-tv-repair-delhi$"
+  },
+  {
+    "id": "sony-greater-noida-ghaziabad-rewrite-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (\"do the greater noida and gaizabad also now\"): full content rewrite of the Sony Greater Noida and Sony Ghaziabad pages through servicePageRevisions (indexed, 0 clicks from 5 and 2 impressions in 90 days, near-duplicates of the other Sony pages). Title, H1, URL and canonical unchanged; existing revision template, no design change.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^(?!head\\.(title|canonical|robots)$).*$",
+    "scope": "^/services/sony-tv-repair-(greater-noida|ghaziabad)$"
   }
 ]
