@@ -139,14 +139,13 @@ export default function Header() {
         <div className="site-header-row container flex h-full items-center justify-between gap-3">
           <Link href="/" aria-label="GR Solution home" className="site-header-logo inline-flex shrink-0 items-center" onClick={closeMenu}>
             <Image
-              src="/images/logo.jpg"
+              src="/images/gr-solution-logo.svg"
               alt="GR Solution TV repair service logo"
-              width={150}
-              height={81}
-              className="h-auto w-[104px] object-contain sm:w-[116px] lg:w-[132px]"
+              width={2243}
+              height={1008}
+              className="h-auto w-[124px] object-contain lg:w-[156px]"
               loading="eager"
               fetchPriority="low"
-              sizes="(min-width: 992px) 132px, 116px"
             />
           </Link>
 

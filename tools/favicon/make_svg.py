@@ -1,68 +1,32 @@
-"""Builds the GR Solution favicon SVGs from the site's heading font."""
-import math, sys
-from fontTools.ttLib import TTFont
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.pens.boundsPen import BoundsPen
+"""Builds the GR Solution site icon SVGs: a G drawn as a TV on its stand.
 
-FONT, OUT = sys.argv[1], sys.argv[2]
-font = TTFont(FONT)
-gs = font.getGlyphSet()
-cmap = font.getBestCmap()
-hmtx = font['hmtx']
-TRACK = -12  # font units, a touch tighter than default
+Usage: python3 tools/favicon/make_svg.py <out dir>
+"""
+import sys
 
-def layout(text):
-    x, items = 0, []
-    for ch in text:
-        name = cmap[ord(ch)]
-        items.append((name, x))
-        x += hmtx[name][0] + TRACK
-    return items
-
-def bounds(items):
-    bp = BoundsPen(gs)
-    for name, x in items:
-        gs[name].draw(TransformPen(bp, (1, 0, 0, 1, x, 0)))
-    return bp.bounds  # xmin, ymin, xmax, ymax (font units, y up)
-
-def letters_path(text, box_cx, box_cy, cap_px, max_w):
-    items = layout(text)
-    xmin, ymin, xmax, ymax = bounds(items)
-    s = min(cap_px / (ymax - ymin), max_w / (xmax - xmin))
-    cap_px = (ymax - ymin) * s
-    tx = box_cx - (xmin + xmax) / 2 * s
-    ty = box_cy + (ymin + ymax) / 2 * s
-    pen = SVGPathPen(gs, ntos=lambda v: f'{v:.2f}'.rstrip('0').rstrip('.'))
-    for name, x in items:
-        gs[name].draw(TransformPen(pen, (s, 0, 0, -s, tx + x * s, ty)))
-    w = (xmax - xmin) * s
-    return pen.getCommands(), (box_cx - w / 2, box_cy - cap_px / 2, box_cx + w / 2, box_cy + cap_px / 2)
-
-def arc(cx, cy, r, a0, a1):
-    p = lambda a: (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)))
-    (x0, y0), (x1, y1) = p(a0), p(a1)
-    large = 1 if (a0 - a1) % 360 > 180 else 0
-    return f'M{x0:.1f} {y0:.1f}A{r} {r} 0 {large} 0 {x1:.1f} {y1:.1f}'
-
-DEFS = ('<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
+OUT = sys.argv[1]
+WHITE, TEAL_LIGHT = '#fff', '#5CC8DA'
+DEFS = ('<defs><linearGradient id="gr-bg" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#1D63C2"/><stop offset=".55" stop-color="#0D47A1"/>'
         '<stop offset="1" stop-color="#071F47"/></linearGradient></defs>')
 
-def svg(full, rounded=True):
-    rx = 112 if rounded else 0
-    if full:
-        d, box = letters_path('GR', 266, 256, 178, 286)
-        swoosh = (f'<path d="{arc(256, 256, 198, 302, 58)}" fill="none" stroke="#5CC8DA" '
-                  f'stroke-width="30" stroke-linecap="round"/>')
-    else:  # 16 px: bigger letters, no swoosh
-        d, box = letters_path('GR', 256, 256, 300, 428)
-        swoosh = ''
-    body = (f'<rect width="512" height="512" rx="{rx}" fill="url(#bg)"/>{swoosh}'
-            f'<path d="{d}" fill="#fff"/>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{DEFS}{body}</svg>\n', box)
+def stroke(d, colour, width):
+    return (f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" '
+            'stroke-linecap="round" stroke-linejoin="round"/>')
 
-for name, full, rounded in [('icon.svg', True, True), ('icon-small.svg', False, True), ('icon-square.svg', True, False)]:
-    text, box = svg(full, rounded)
-    open(f'{OUT}/{name}', 'w').write(text)
-    print(name, len(text), 'bytes; letters box', [round(v) for v in box])
+def mark(rx=120, small=False):
+    tile = f'<rect width="512" height="512" rx="{rx}" fill="url(#gr-bg)"/>'
+    if small:  # 16 px: heavier lines and a wider gap so the G stays open
+        return (tile + stroke('M388 112H140A44 44 0 0 0 96 156V288A44 44 0 0 0 140 332H372A44 44 0 0 0 416 288V240H292', WHITE, 60)
+                + stroke('M196 428H316', TEAL_LIGHT, 56))
+    return (tile + stroke('M392 131A56 56 0 0 0 348 112H164A56 56 0 0 0 108 168V280A56 56 0 0 0 164 336H348A56 56 0 0 0 404 280V238H288', WHITE, 44)
+            + stroke('M196 408H316', TEAL_LIGHT, 44))
+
+def save(name, body, width=512):
+    with open(f'{OUT}/{name}', 'w', newline='\n') as f:
+        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 512" width="{width}" height="512">{DEFS}{body}</svg>\n')
+    print(name, f'{width}x512')
+
+save('icon.svg', mark())
+save('icon-small.svg', mark(small=True))
+save('icon-square.svg', mark(rx=0))

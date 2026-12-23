@@ -520,5 +520,18 @@
     ],
     "field": "^(?!head\\.(title|canonical|robots)$).*$",
     "scope": "^/services/sony-tv-repair-(greater-noida|ghaziabad)$"
+  },
+  {
+    "id": "sharp-logo-2026-12-24",
+    "decision": "Owner, 24 Dec 2026 (\"update the icon only and keep the existing logo ... make it more clear to read\"): the same logo redrawn as a sharp SVG in the header and footer. Alt text, copy, titles, links, headings, schema and share image address unchanged.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^(images removed or alt/filename changed|images added)$",
+    "detail": [
+      "^- /images/logo\\.jpg  alt=\"GR Solution (TV repair service logo|Logo - Premium TV Repair Provider in Delhi, Noida & NCR)\"$",
+      "^\\+ /images/gr-solution-logo\\.svg  alt=\"GR Solution (TV repair service logo|Logo - Premium TV Repair Provider in Delhi, Noida & NCR)\"$"
+    ]
   }
 ]

@@ -36,11 +36,11 @@ export default function Footer() {
           <div className="max-w-md">
             <Link href="/" className="inline-flex rounded-xl bg-white px-4 py-2.5 shadow-xs">
               <Image
-                src="/images/logo.jpg"
+                src="/images/gr-solution-logo.svg"
                 alt="GR Solution Logo - Premium TV Repair Provider in Delhi, Noida & NCR"
-                width={150}
-                height={81}
-                className="h-10 w-auto object-contain"
+                width={2243}
+                height={1008}
+                className="h-14 w-auto object-contain"
               />
             </Link>
             <p className="mt-5 leading-relaxed text-[#C7D2E3]">

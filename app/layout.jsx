@@ -25,7 +25,7 @@ export const metadata = {
       follow: true,
     },
   },
-  // Square "GR" mark built for small sizes (tools/favicon). Google shows the
+  // Square mark (a G drawn as a TV) built for small sizes (tools/favicon). Google shows the
   // site icon in a 28 px circle next to every search result.
   icons: {
     icon: [
