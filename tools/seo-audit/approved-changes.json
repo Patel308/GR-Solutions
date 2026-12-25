@@ -533,5 +533,18 @@
       "^- /images/logo\\.jpg  alt=\"GR Solution (TV repair service logo|Logo - Premium TV Repair Provider in Delhi, Noida & NCR)\"$",
       "^\\+ /images/gr-solution-logo\\.svg  alt=\"GR Solution (TV repair service logo|Logo - Premium TV Repair Provider in Delhi, Noida & NCR)\"$"
     ]
+  },
+  {
+    "id": "social-links-2026-12-25",
+    "decision": "Owner, 25 Dec 2026 (\"we got the facebook and insta add it to the right place on the site\"): Facebook and Instagram profile links in the footer and in the Organization/LocalBusiness sameAs. Nothing else changed.",
+    "levels": [
+      "VIOLATION",
+      "REVIEW"
+    ],
+    "field": "^(JSON-LD changed|tel/WhatsApp/mailto/external links changed)$",
+    "detail": [
+      "^\\+ external https://www\\.(facebook\\.com/GrSolutions01|instagram\\.com/gr\\.solution/)  \"GR Solution on (Facebook|Instagram)\"$",
+      "^\\s*\\$\\[[01]\\]\\.sameAs\\[[12]\\]: undefined -> \"https://www\\.(facebook\\.com/GrSolutions01|instagram\\.com/gr\\.solution/)\"$"
+    ]
   }
 ]

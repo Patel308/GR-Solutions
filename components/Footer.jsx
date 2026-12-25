@@ -24,6 +24,11 @@ const footerLocations = [
   { label: 'TV Repair by Brand', href: '/services/brands' },
 ];
 
+const socialProfiles = [
+  { label: 'Facebook', href: siteConfig.socialLinks.facebook, icon: 'fa-facebook-f', cta: 'footer_facebook' },
+  { label: 'Instagram', href: siteConfig.socialLinks.instagram, icon: 'fa-instagram', cta: 'footer_instagram' },
+].filter((profile) => profile.href);
+
 const columnTitle = 'mb-3 font-display text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-teal-300';
 const footerLink =
   'inline-flex min-h-[3rem] min-w-12 items-center text-[0.9375rem] text-[#C7D2E3] transition hover:text-white lg:min-h-[2.25rem]';
@@ -101,13 +106,28 @@ export default function Footer() {
                   </div>
                 </li>
               </ul>
-              <WhatsAppLink
-                className="btn btn-whatsapp mt-6"
-                aria-label="WhatsApp"
-                data-cta="footer_whatsapp"
-              >
-                <i className="fa-brands fa-whatsapp" aria-hidden="true" /> WhatsApp
-              </WhatsAppLink>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <WhatsAppLink
+                  className="btn btn-whatsapp"
+                  aria-label="WhatsApp"
+                  data-cta="footer_whatsapp"
+                >
+                  <i className="fa-brands fa-whatsapp" aria-hidden="true" /> WhatsApp
+                </WhatsAppLink>
+                {socialProfiles.map((profile) => (
+                  <a
+                    key={profile.label}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`GR Solution on ${profile.label}`}
+                    className="icon-tile size-12 bg-white/10 text-teal-300 transition hover:text-white"
+                    data-cta={profile.cta}
+                  >
+                    <i className={`fa-brands ${profile.icon}`} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 

@@ -140,7 +140,7 @@ btn-light | btn-outline-light`, `btn-lg`, `card`, `card-interactive`,
 `link-tile`, `link-arrow`, `text-link`, `check-list`, `eyebrow`, `lead`,
 `heading-accent`, `field-*`, `data-table`.
 
-Icons: a 40-icon Font Awesome subset in `app/icons.css`. To add one, add its
+Icons: a 42-icon Font Awesome subset in `app/icons.css`. To add one, add its
 name to `scripts/generate-icons.cjs` and run
 `npm i --no-save @fortawesome/free-solid-svg-icons@6.7.2 @fortawesome/free-brands-svg-icons@6.7.2 && node scripts/generate-icons.cjs`.
 

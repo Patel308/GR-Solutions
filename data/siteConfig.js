@@ -62,9 +62,9 @@ export const siteConfig = {
     days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   },
   socialLinks: {
-    // TODO: Replace with verified GR Solution profiles if available.
-    facebook: '',
-    instagram: '',
+    // Sent by the owner and checked on 25 Dec 2026. Shown in the footer and in schema `sameAs`.
+    facebook: 'https://www.facebook.com/GrSolutions01',
+    instagram: 'https://www.instagram.com/gr.solution/',
   },
   // Business details for /about and the Organization schema. Leave a field
   // empty until it is confirmed -- empty fields are simply not rendered.
@@ -86,9 +86,9 @@ export const entityIds = {
   website: `${siteConfig.url}/#website`,
 };
 
-// Verified external profiles for schema `sameAs`. Only the Google Business
-// Profile is confirmed today; social handles stay out until they are verified,
-// because an unverified sameAs weakens entity resolution rather than helping it.
+// Verified external profiles for schema `sameAs`: Google Business Profile,
+// Facebook and Instagram. Add another only once it is verified, because an
+// unverified sameAs weakens entity resolution rather than helping it.
 export const sameAsProfiles = [
   siteConfig.googleBusinessProfile,
   siteConfig.socialLinks.facebook,
