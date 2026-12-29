@@ -77,6 +77,13 @@ read it on the server:
 docker exec "grsolution-$(cat /home/scallar/apps/grsolution-deploy/active-color)" sh -c 'cat /data/leads/*.jsonl'
 ```
 
+The named volume is mounted by `deploy/grsolution/deploy.sh`. The GitHub deploy
+does **not** copy that script to the server, so copy it there once after changing
+it. Until then the image's own unnamed volume is used: leads survive a restart, but
+each deploy starts a new empty volume (older ones stay on disk until volumes are
+pruned). `https://grsolution.co.in/api/lead` shows `"file"` under `backup` when
+saving is on.
+
 The files hold names and phone numbers. Delete old months when you no longer
 need them. The file is a record, not an alert: switch on Telegram or the Sheet
 (section 3) to be told about a lead at once.

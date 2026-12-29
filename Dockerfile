@@ -33,6 +33,12 @@ ENV NEXT_PUBLIC_GA_MEASUREMENT_ID=$NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 COPY --from=builder /app ./
 
+# Website leads are saved here (docs/lead-tracking.md). Set in the image so it works
+# even when the server still has an older deploy.sh; the current one mounts the named
+# volume grsolution-leads over this path.
+ENV LEAD_STORE_DIR=/data/leads
+VOLUME /data/leads
+
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=25s --retries=5 \
   CMD node -e "const req=require('http').get('http://127.0.0.1:3000/api/health',r=>process.exit(r.statusCode===200?0:1));req.on('error',()=>process.exit(1));req.setTimeout(4000,()=>{req.destroy();process.exit(1)})"
