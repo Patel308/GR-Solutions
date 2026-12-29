@@ -139,7 +139,7 @@ export default function HomePage() {
         eyebrow="#1 TV Repair in Delhi, Noida & NCR"
         title="Premium TV Repair Services"
         highlight="At Your Doorstep"
-        description="Expert LCD, LED, OLED, and QLED TV repairs with careful diagnosis, transparent estimates and a 90-day service warranty where applicable. Trusted by 15,000+ happy customers in Delhi, Noida & NCR."
+        description="Expert LCD, LED, OLED, and QLED TV repairs with careful diagnosis, transparent estimates and a 90-day service warranty where applicable. Doorstep visits across Delhi, Noida & NCR."
       />
 
       <section aria-label="Why customers choose GR Solution" className="border-y border-line bg-white py-5 sm:py-6">
@@ -465,8 +465,8 @@ export default function HomePage() {
                 <span className="text-muted">Years Experience</span>
               </div>
               <div>
-                <span className="block font-display text-4xl font-extrabold text-ink">15,000+</span>
-                <span className="text-muted">Happy Customers</span>
+                <span className="block font-display text-4xl font-extrabold text-ink">90-day</span>
+                <span className="text-muted">Service Warranty</span>
               </div>
             </div>
           </div>

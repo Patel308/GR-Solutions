@@ -5,6 +5,7 @@ import { siteConfig } from '@/data/siteConfig';
 import { PhoneLink, WhatsAppLink, currentLeadAttribution, useContactChannel } from '@/components/ContactChannel';
 import { adsConversion, sectionOf, track } from '@/components/analytics';
 import { newLeadId, normalisePhone } from '@/lib/leads/validate.mjs';
+import { formSubmitAccepted } from '@/lib/leads/form-submit.mjs';
 import cx from '@/components/ui/cx';
 
 export const ISSUE_OPTIONS = [
@@ -58,7 +59,9 @@ const PHONE_ERROR = 'Enter a 10-digit phone number so we can call you back.';
  *   1. FormSubmit email (to the inbox, with the CC in siteConfig), as before;
  *   2. /api/lead, which forwards it to Telegram, a Google Sheet and/or a CRM
  *      webhook (whichever are configured on the server).
- * The visitor sees success if either path delivered it. Field `name`
+ * If both fail, the form asks the server to send the email itself. The visitor
+ * sees success if any path delivered it, and otherwise a WhatsApp button with
+ * their details already typed. Field `name`
  * attributes match what the inbox already receives (name, phone, brand,
  * service, area, message).
  *
@@ -90,6 +93,7 @@ export default function LeadForm({
   const { channel, line } = useContactChannel();
   const [state, setState] = useState('idle'); // idle | sending | success | error
   const [errors, setErrors] = useState({});
+  const [unsentMessage, setUnsentMessage] = useState('');
 
   const id = (name) => `${uid}-${name}`;
   const label = (name, fallback) => labels[name] || fallback;
@@ -177,22 +181,26 @@ export default function LeadForm({
       body: formData,
       headers: { Accept: 'application/json' },
     })
-      .then((response) => response.ok)
+      .then(formSubmitAccepted)
       .catch(() => false);
-    const api = fetch('/api/lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    })
-      .then(async (response) => {
-        const body = await response.json().catch(() => null);
-        return response.ok && body?.ok ? body : null;
+    const postLead = (body) =>
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        keepalive: true,
       })
-      .catch(() => null);
+        .then(async (response) => {
+          const reply = await response.json().catch(() => null);
+          return response.ok && reply?.ok ? reply : null;
+        })
+        .catch(() => null);
+    const api = postLead(payload);
 
     const [emailOk, apiResult] = await Promise.all([email, api]);
     const forwarded = Boolean(apiResult && apiResult.delivered > 0);
+    // Nothing got through: have the server send the email instead.
+    const rescued = !emailOk && !forwarded && Boolean((await postLead({ ...payload, email_failed: true }))?.delivered);
     const eventBase = {
       form_id: formId,
       section: section || sectionOf(form),
@@ -202,13 +210,23 @@ export default function LeadForm({
       traffic_medium: attribution.medium,
     };
 
-    if (emailOk || forwarded) {
+    if (emailOk || forwarded || rescued) {
       setState('success');
-      track('form_submit', { ...eventBase, delivery: [emailOk && 'email', forwarded && 'api'].filter(Boolean).join('+') });
+      track('form_submit', { ...eventBase, delivery: [emailOk && 'email', forwarded && 'api', rescued && 'server_email'].filter(Boolean).join('+') });
       track('generate_lead', { ...eventBase, method: 'form' });
       adsConversion('lead', { transactionId: leadId, phone });
       requestAnimationFrame(() => statusRef.current?.focus());
     } else {
+      setUnsentMessage(
+        [
+          'Hi GR Solution, I need TV repair.',
+          `Phone: ${phone}`,
+          ...[['Name', payload.name], ['Problem', payload.issue], ['Brand', payload.brand], ['Service', payload.service], ['Area', payload.area], ['Message', payload.message]]
+            .filter(([, value]) => value)
+            .map(([key, value]) => `${key}: ${value}`),
+          `Ref: ${leadId}`,
+        ].join('\n'),
+      );
       setState('error');
       track('form_error', { ...eventBase, email: emailOk, api: apiResult ? 'ok_not_forwarded' : 'failed' });
     }
@@ -352,9 +370,12 @@ export default function LeadForm({
       </button>
 
       {state === 'error' ? (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-red-50 p-3 text-small font-semibold text-danger">
-          Message could not be sent right now. Please call or WhatsApp us.
-        </p>
+        <div role="alert" className="rounded-xl border border-danger/30 bg-red-50 p-3">
+          <p className="text-small font-semibold text-danger">Message could not be sent right now. Please call or WhatsApp us.</p>
+          <WhatsAppLink message={unsentMessage} className="btn btn-whatsapp btn-block mt-3">
+            <i className="fa-brands fa-whatsapp" aria-hidden="true" /> Send these details on WhatsApp
+          </WhatsAppLink>
+        </div>
       ) : (
         <p className="text-center text-small text-muted">We only use your number to call you back about your TV.</p>
       )}

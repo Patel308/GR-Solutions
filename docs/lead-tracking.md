@@ -63,6 +63,24 @@ Book Visit, mobile-menu Enquiry) does this on submit:
 3. Shows "Thank you" if **either** path delivered it. Only if both fail does
    the visitor see "Please call or WhatsApp us", with their input kept.
 
+**If both fail** (29 Dec 2026), the form calls `/api/lead` again and the
+server sends the FormSubmit email itself, retrying after 1, 5, 30 and 120
+minutes. The visitor also gets a WhatsApp button with their details already
+typed. A FormSubmit reply of HTTP 200 with `"success":"false"` now counts as a
+failure; before, it was shown as "Thank you" and the lead was lost.
+
+**Every lead is saved on the server** in the Docker volume
+`grsolution-leads`, one file a month, kept across restarts and deploys. To
+read it on the server:
+
+```bash
+docker exec "grsolution-$(cat /home/scallar/apps/grsolution-deploy/active-color)" sh -c 'cat /data/leads/*.jsonl'
+```
+
+The files hold names and phone numbers. Delete old months when you no longer
+need them. The file is a record, not an alert: switch on Telegram or the Sheet
+(section 3) to be told about a lead at once.
+
 Every lead is also written as one JSON line to the server log
 (`docker logs tv-wale | grep lead_received`), a last-resort copy if every
 destination is down.

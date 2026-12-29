@@ -15,6 +15,8 @@ import { spawn } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -41,7 +43,10 @@ const DAY = 864e5;
 // ---------------------------------------------------------------- mocks
 
 const received = []; // destination calls
+const serverEmails = []; // emails sent by the server
 let destinationsFail = false;
+let serverEmailOk = false; // the server's own FormSubmit email
+const leadStoreDir = mkdtempSync(path.join(tmpdir(), 'gr-leads-'));
 const mock = http.createServer((req, res) => {
   let body = '';
   req.on('data', (chunk) => { body += chunk; });
@@ -50,6 +55,11 @@ const mock = http.createServer((req, res) => {
     if (req.url.startsWith('/tg/')) kind = 'telegram';
     else if (req.url === '/sheet') kind = 'sheet';
     else if (req.url === '/hook') kind = 'webhook';
+    if (req.url === '/server-email') {
+      serverEmails.push(JSON.parse(body));
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: String(serverEmailOk) }));
+    }
     received.push({ kind, url: req.url, headers: req.headers, raw: body, body: body ? JSON.parse(body) : null });
     res.writeHead(destinationsFail ? 500 : 200, { 'Content-Type': 'application/json' });
     res.end('{"ok":true}');
@@ -58,7 +68,7 @@ const mock = http.createServer((req, res) => {
 
 let site;
 let browser;
-let formsubmitMode = 'ok'; // ok | error | abort
+let formsubmitMode = 'ok'; // ok | error | abort | refused (HTTP 200, success false)
 const formsubmitPosts = [];
 
 async function waitFor(check, { timeout = 10000, interval = 100, message = 'condition' } = {}) {
@@ -97,6 +107,8 @@ before(async () => {
       LEAD_WEBHOOK_URL: `${MOCK}/hook`,
       LEAD_WEBHOOK_SECRET: WEBHOOK_SECRET,
       LEAD_RATE_LIMIT: '40',
+      LEAD_EMAIL_ENDPOINT: `${MOCK}/server-email`,
+      LEAD_STORE_DIR: leadStoreDir,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -111,6 +123,7 @@ after(async () => {
   await browser?.close();
   site?.kill();
   await new Promise((r) => mock.close(r));
+  rmSync(leadStoreDir, { recursive: true, force: true });
 });
 
 async function newContext({ mobile = true } = {}) {
@@ -627,8 +640,35 @@ test('both paths down: the visitor is told to call or WhatsApp, and the input is
   assert.equal(await page.locator('#callbackForm input[name="phone"]').inputValue(), '+91 98765-43210');
   assert.equal((await events(page, 'form_error')).length, 1);
   assert.equal((await events(page, 'form_submit')).length, 0);
+  // The WhatsApp button carries what they typed.
+  const whatsapp = page.locator('#callbackForm [role="alert"] a');
+  await whatsapp.click();
+  const text = decodeURIComponent(await whatsapp.getAttribute('href'));
+  assert.match(text, /wa\.me\/918449820270/);
+  assert.match(text, /Phone: 9876543210/);
   formsubmitMode = 'ok';
   destinationsFail = false;
+  await context.close();
+});
+
+test('FormSubmit refuses with HTTP 200, destinations down: the server emails the lead', async () => {
+  formsubmitMode = 'refused';
+  destinationsFail = true;
+  serverEmailOk = true;
+  const before = serverEmails.length;
+  const context = await newContext({ mobile: false });
+  const page = await submitHomeForm(context);
+  await page.getByText('Thank you. We will contact you shortly.').waitFor();
+  const submit = (await events(page, 'form_submit')).at(-1);
+  assert.equal(submit.delivery, 'server_email');
+  assert.equal(serverEmails.length, before + 1);
+  assert.equal(serverEmails.at(-1).lead_id, submit.lead_id);
+  assert.equal(serverEmails.at(-1).phone, '9876543210');
+  const saved = readdirSync(leadStoreDir).map((file) => readFileSync(path.join(leadStoreDir, file), 'utf8')).join('');
+  assert.ok(saved.includes(submit.lead_id), 'the lead is saved on disk');
+  formsubmitMode = 'ok';
+  destinationsFail = false;
+  serverEmailOk = false;
   await context.close();
 });
 
@@ -667,7 +707,7 @@ test('honeypot filled by a bot: API forwards nothing', async () => {
 
 test('API: status endpoint, foreign origin, bad input and rate limiting', async () => {
   const status = await (await fetch(`${SITE}/api/lead`)).json();
-  assert.deepEqual(status, { ok: true, destinations: ['telegram', 'sheet', 'webhook'] });
+  assert.deepEqual(status, { ok: true, destinations: ['telegram', 'sheet', 'webhook'], backup: ['file', 'server_email'] });
 
   const lead = { lead_id: 'GR-RATE0001', phone: '9876543210' };
   const post = (headers, body = JSON.stringify(lead)) =>

@@ -8,5 +8,13 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    environment:
+      LEAD_STORE_DIR: /data/leads
+    volumes:
+      - grsolution-leads:/data/leads
     ports:
       - "127.0.0.1:3022:3000"
+
+volumes:
+  grsolution-leads:
+    name: grsolution-leads

@@ -22,6 +22,12 @@ const LAST_REVIEWED = {
   brand: keyFactsReviewedAt,
 };
 
+// Static pages whose copy changed after the group date above.
+const STATIC_UPDATED = {
+  '/': '2026-12-29',
+  '/about': '2026-12-29',
+};
+
 // The later of two YYYY-MM-DD dates.
 const latest = (a, b) => (a > b ? a : b);
 
@@ -39,7 +45,7 @@ export default function sitemap() {
     .filter((page) => !page.excludeFromSitemap)
     .map((page) => ({
       url: `${siteConfig.url}${page.path}`,
-      lastModified: LAST_REVIEWED.static,
+      lastModified: STATIC_UPDATED[page.path] || LAST_REVIEWED.static,
       changeFrequency: page.path === '/' ? 'weekly' : 'monthly',
       priority: page.path === '/' ? 1 : 0.8,
     }));

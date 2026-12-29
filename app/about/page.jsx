@@ -152,8 +152,8 @@ export default function AboutPage() {
                 <span className="text-small leading-snug text-muted">Years Experience</span>
               </div>
               <div className="flex flex-col rounded-xl border border-line bg-white p-3 shadow-xs sm:p-4">
-                <span className="font-display text-[1.125rem] font-extrabold text-ink min-[400px]:text-xl sm:text-[1.75rem]">15,000+</span>
-                <span className="text-small leading-snug text-muted">Happy Customers</span>
+                <span className="font-display text-[1.125rem] font-extrabold text-ink min-[400px]:text-xl sm:text-[1.75rem]">90-day</span>
+                <span className="text-small leading-snug text-muted">Service Warranty</span>
               </div>
               <div className="flex flex-col rounded-xl border border-line bg-white p-3 shadow-xs sm:p-4">
                 <span className="font-display text-[1.125rem] font-extrabold text-teal-700 min-[400px]:text-xl sm:text-[1.75rem]">{diagnosisPolicy.label}</span>

@@ -18,6 +18,10 @@ ROUTER_TEMPLATE="$DEPLOY_ROOT/router.conf.tpl"
 BLUE_CONTAINER="grsolution-blue"
 GREEN_CONTAINER="grsolution-green"
 
+# Website leads are saved here (one JSON line each). Both slots share the volume,
+# so it survives restarts and deploys. Read it: docs/lead-tracking.md.
+LEADS_VOLUME="grsolution-leads"
+
 mkdir -p "$ROUTER_DIR"
 
 if [[ ! -f "$ENV_FILE" ]]; then
@@ -73,6 +77,8 @@ docker run -d \
   --cpus="1.0" \
   --env-file "$ENV_FILE" \
   -e NODE_ENV=production \
+  -e LEAD_STORE_DIR=/data/leads \
+  -v "$LEADS_VOLUME:/data/leads" \
   --label "com.grsolution.slot=$new" \
   --label "com.grsolution.image=$DOCKER_IMAGE" \
   "$DOCKER_IMAGE" >/dev/null
