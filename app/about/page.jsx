@@ -83,7 +83,6 @@ const howWeWork = [
 const otherServices = [
   { name: 'Frostwright', href: 'https://frostwright.in/', text: 'AC repair, servicing and installation in Delhi NCR.' },
   { name: 'Camright', href: 'https://camright.in/', text: 'CCTV camera installation and repair in Delhi NCR.' },
-  { name: 'TVMend', href: 'https://tvmend.in/', text: 'TV repair at home in Bengaluru, for customers who live there or have moved.' },
 ];
 
 export default function AboutPage() {
@@ -287,8 +286,8 @@ export default function AboutPage() {
 
       <section className="section band-tint" data-section="about_other_services">
         <div className="container">
-          <SectionHead align="left" title="Our other services" lead="GR Solution repairs TVs in Delhi NCR. For other jobs, we run these websites too." />
-          <ul className="grid gap-5 md:grid-cols-3">
+          <SectionHead align="left" title="Our other services" lead="Need another repair? Our team also runs these services." />
+          <ul className="grid gap-5 md:grid-cols-2">
             {otherServices.map((item) => (
               <li key={item.name} className="card p-6">
                 <h3>
