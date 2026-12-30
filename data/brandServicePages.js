@@ -20,6 +20,13 @@ const siteContactAddress = 'C-4/102, Pocket C 3, New Kondli, Kondli, Delhi 11009
 // prices/ratings/reviews anywhere in this file.
 // ---------------------------------------------------------------------------
 
+// Search titles under test since 30 Dec 2026, approved by the owner: seen often in Google, rarely clicked. Compare
+// clicks with search-console after 28 days, and delete an entry that did worse to bring the usual title back.
+const titleTests = {
+  'samsung-tv-repair-delhi': 'Samsung TV Repair in Delhi: Free Diagnosis at Home',
+  'sony-tv-repair-noida': 'Sony TV Repair in Noida: Free Diagnosis at Home',
+};
+
 export const brands = [
   {
     slug: 'samsung',
@@ -540,7 +547,7 @@ export const brandServicePages = brands.flatMap((brand) =>
       cityName: city.name,
       title,
       h1,
-      metaTitle: buildTitle(`${brand.displayName} TV Repair ${city.name}`, 'Doorstep Service'),
+      metaTitle: titleTests[slug] || buildTitle(`${brand.displayName} TV Repair ${city.name}`, 'Doorstep Service'),
       // Brands with an out-of-warranty note (data/brandWarranty.js) use its snippet.
       metaDescription: clampDescription(
         getServicePageRevision(slug)?.metaDescription

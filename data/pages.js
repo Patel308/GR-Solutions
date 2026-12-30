@@ -24,7 +24,7 @@ export const pageMetadata = {
     path: '/services/brands',
   },
   pricing: {
-    title: 'TV Repair Prices in Delhi NCR | 2026 Price Guide',
+    title: 'TV Repair Price List 2026: ₹500 to ₹18,000 | Delhi NCR',
     description:
       'Delhi NCR TV repair prices by fault and screen size: backlight, power board, mainboard, T-Con and panel replacement. Diagnosis is free.',
     path: '/pricing',

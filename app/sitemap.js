@@ -28,6 +28,14 @@ const STATIC_UPDATED = {
   '/about': '2026-12-29',
 };
 
+// Pages whose search title changed after their own date. The dates shown on the pages stay as they are.
+const TITLE_UPDATED = {
+  '/pricing': '2026-12-30',
+  '/blog/tv-screen-replacement-cost-delhi-ncr': '2026-12-30',
+  '/services/samsung-tv-repair-delhi': '2026-12-30',
+  '/services/sony-tv-repair-noida': '2026-12-30',
+};
+
 // The later of two YYYY-MM-DD dates.
 const latest = (a, b) => (a > b ? a : b);
 
@@ -86,5 +94,6 @@ export default function sitemap() {
   }));
 
   const repairPages = repairLandingPages.map((page) => ({ url: `${siteConfig.url}/services/${page.slug}`, lastModified: page.reviewedAt, changeFrequency: 'monthly', priority: 0.85 }));
-  return [...staticPages, ...servicePages, ...localPages, ...localityUrls, ...brandPages, ...blogArticlePages, ...repairPages];
+  return [...staticPages, ...servicePages, ...localPages, ...localityUrls, ...brandPages, ...blogArticlePages, ...repairPages]
+    .map((entry) => ({ ...entry, lastModified: latest(entry.lastModified, TITLE_UPDATED[entry.url.slice(siteConfig.url.length)] || '') }));
 }
