@@ -17,6 +17,22 @@ const nextConfig = {
     // render-blocking. false keeps the per-page runtime that 16.2 used.
     turbopackSharedRuntime: false,
   },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            // Blocks framing by other sites, plugins, and an injected <base> or form that would
+            // send visitors' data elsewhere. Scripts are not listed here on purpose: the
+            // analytics and ads tags load from several hosts.
+            key: 'Content-Security-Policy',
+            value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     const rootPages = [
       ['index', '/'],

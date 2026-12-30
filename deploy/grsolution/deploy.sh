@@ -75,6 +75,8 @@ docker run -d \
   --memory="700m" \
   --memory-swap="900m" \
   --cpus="1.0" \
+  --security-opt no-new-privileges:true \
+  --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add SETGID --cap-add SETUID \
   --env-file "$ENV_FILE" \
   -e NODE_ENV=production \
   -e LEAD_STORE_DIR=/data/leads \
@@ -145,7 +147,7 @@ else
     --restart unless-stopped \
     -p "127.0.0.1:3022:80" \
     -v "$ROUTER_DIR:/etc/nginx/conf.d:ro" \
-    nginx:1.27-alpine >/dev/null; then
+    nginx:stable-alpine >/dev/null; then
     [[ "$legacy_was_running" -eq 1 ]] && docker start "$LEGACY_CONTAINER" >/dev/null || true
     cleanup_failed_slot
     exit 1

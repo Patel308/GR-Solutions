@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createLeadHandler } from '../../lib/leads/handler.mjs';
@@ -34,6 +34,20 @@ test('every lead is saved, one line each, readable only by the server', async ()
   assert.deepEqual(rows.map((row) => row.lead_id), ['GR-TEST0001', 'GR-TEST0002']);
   assert.equal(rows[0].phone, '9876543210');
   assert.equal((await stat(file)).mode & 0o777, 0o600);
+  await rm(dir, { recursive: true });
+});
+
+// Root may write to any file, so this one cannot be tested as root.
+test("a month's file owned by another user: the lead is saved next to it", { skip: process.getuid?.() === 0 }, async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'gr-store-'));
+  const locked = path.join(dir, 'leads-2026-12.jsonl');
+  await writeFile(locked, '');
+  await chmod(locked, 0o000);
+  const logs = [];
+  const handler = createLeadHandler({ store: createLeadStore(dir), log: (entry) => logs.push(entry), now });
+  assert.equal((await handler.post(request())).status, 200);
+  assert.equal(JSON.parse(await readFile(path.join(dir, 'leads-2026-12-b.jsonl'), 'utf8')).lead_id, 'GR-TEST0001');
+  assert.ok(!logs.some((entry) => entry.event === 'lead_store_failed'));
   await rm(dir, { recursive: true });
 });
 
