@@ -22,7 +22,9 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 # Only what the running site needs goes into the next stage: no build tools, no source.
-RUN rm -rf .next/cache && npm prune --omit=dev --no-audit --no-fund
+# .next gets the same rights for its group, see the COPY of .next below.
+RUN rm -rf .next/cache && npm prune --omit=dev --no-audit --no-fund \
+ && mkdir -p .next/cache && chmod -R g=u .next
 
 FROM node:24-alpine AS runner
 WORKDIR /app
@@ -38,8 +40,9 @@ COPY --from=builder /app/package.json /app/next.config.js ./
 COPY --from=builder /app/data/mergedServicePages.json ./data/mergedServicePages.json
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/public ./public
-# Owned by "node": the server keeps its resized pictures in .next/cache.
-COPY --from=builder --chown=node:node /app/.next ./.next
+# The server keeps its resized pictures in .next/cache. Owned by "node", group "root":
+# writable for "node" and also for a root without special rights (see start.sh).
+COPY --from=builder --chown=node:root /app/.next ./.next
 COPY deploy/grsolution/start.sh /usr/local/bin/start-site
 
 # Website leads are saved here (docs/lead-tracking.md). Set in the image so it works
@@ -51,6 +54,6 @@ VOLUME /data/leads
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=25s --retries=5 \
   CMD node -e "const req=require('http').get('http://127.0.0.1:3000/api/health',r=>process.exit(r.statusCode===200?0:1));req.on('error',()=>process.exit(1));req.setTimeout(4000,()=>{req.destroy();process.exit(1)})"
-# start-site gives the saved leads to the user "node" and then runs the site as that user, never as root.
+# start-site gives the saved leads to the user "node" and runs the site as that user, where the server allows it.
 ENTRYPOINT ["start-site"]
 CMD ["node", "node_modules/next/dist/bin/next", "start"]
