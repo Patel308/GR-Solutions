@@ -77,6 +77,15 @@ const howWeWork = [
   },
 ];
 
+// Our other websites, for customers who need a different job done. This is the only place on the site that links to
+// them: no footer, city or service page links, and brand names as link text (Google counts partner pages made for
+// cross-linking as link spam).
+const otherServices = [
+  { name: 'Frostwright', href: 'https://frostwright.in/', text: 'AC repair, servicing and installation in Delhi NCR.' },
+  { name: 'Camright', href: 'https://camright.in/', text: 'CCTV camera installation and repair in Delhi NCR.' },
+  { name: 'TVMend', href: 'https://tvmend.in/', text: 'TV repair at home in Bengaluru, for customers who live there or have moved.' },
+];
+
 export default function AboutPage() {
   const { founderName, foundedYear, technicianCount } = siteConfig.aboutDetails || {};
   const fullAddress = `${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality} ${siteConfig.address.postalCode}`;
@@ -273,6 +282,22 @@ export default function AboutPage() {
             ) : null}
             .
           </p>
+        </div>
+      </section>
+
+      <section className="section band-tint" data-section="about_other_services">
+        <div className="container">
+          <SectionHead align="left" title="Our other services" lead="GR Solution repairs TVs in Delhi NCR. For other jobs, we run these websites too." />
+          <ul className="grid gap-5 md:grid-cols-3">
+            {otherServices.map((item) => (
+              <li key={item.name} className="card p-6">
+                <h3>
+                  <a href={item.href} className="text-link">{item.name}</a>
+                </h3>
+                <p className="mt-2 text-body">{item.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

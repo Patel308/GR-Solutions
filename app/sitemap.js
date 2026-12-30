@@ -25,7 +25,7 @@ const LAST_REVIEWED = {
 // Static pages whose copy changed after the group date above.
 const STATIC_UPDATED = {
   '/': '2026-12-29',
-  '/about': '2026-12-29',
+  '/about': '2026-12-30',
 };
 
 // The later of two YYYY-MM-DD dates.
