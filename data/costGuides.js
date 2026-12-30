@@ -485,7 +485,7 @@ export const costGuideArticles = [
     publishedAt: '2026-09-25',
     updatedAt: '2026-12-24',
     title: 'TV Screen Replacement Cost in Delhi NCR',
-    metaTitle: 'TV Screen Replacement Cost Delhi NCR | Is It Worth It?',
+    metaTitle: 'TV Screen Replacement Cost in Delhi NCR: From ₹6,000',
     metaDescription:
       'What TV screen and panel replacement costs across Delhi NCR, how to tell a real panel fault from a backlight problem, and when replacement wins.',
     h1: 'TV Screen Replacement Cost in Delhi NCR',
